@@ -1,0 +1,16 @@
+---
+title: Security
+description: Security model and deployment checklist.
+---
+
+The relay source currently uses wildcard CORS, process-local rate limiting and idempotency maps, and its OpenAPI description mentions bearer authentication. The inspected route middleware does not yet enforce that bearer token. Do not expose this relay publicly until that mismatch is resolved.
+
+Production requirements:
+- Enforce authentication on protected routes.
+- Restrict CORS to approved origins.
+- Use a trusted client identity from the hosting platform, not caller-controlled forwarding headers.
+- Move secrets to the hosting provider's secret store.
+- Apply bounded request bodies, timeouts and concurrency.
+- Redact credentials and sensitive text from logs.
+- Test rate limits and idempotency across multiple instances.
+- Publish a vulnerability disclosure contact and supported-version policy.
