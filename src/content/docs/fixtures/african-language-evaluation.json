@@ -1,0 +1,138 @@
+{
+  "schemaVersion": "1.0.0",
+  "purpose": "Human-reviewed pronunciation and intelligibility evaluation fixtures. These are text prompts, not evidence of provider support or verified translations.",
+  "policy": {
+    "requireNativeSpeakerReview": true,
+    "recordingConsentRequired": true,
+    "retainRawAudioByDefault": false,
+    "doNotPublishUnreviewedTranslations": true
+  },
+  "prompts": [
+    {
+      "id": "akan-twi-welcome-001",
+      "language": "Akan (Twi)",
+      "locale": "ak-GH",
+      "text": "Akwaaba.",
+      "gloss": "Welcome.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "akan-twi-thanks-001",
+      "language": "Akan (Twi)",
+      "locale": "ak-GH",
+      "text": "Medaase.",
+      "gloss": "Thank you.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "hausa-greeting-001",
+      "language": "Hausa",
+      "locale": "ha-NG",
+      "text": "Sannu.",
+      "gloss": "Hello.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "yoruba-welcome-001",
+      "language": "Yoruba",
+      "locale": "yo-NG",
+      "text": "Ẹ káàbọ̀.",
+      "gloss": "Welcome.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "igbo-welcome-001",
+      "language": "Igbo",
+      "locale": "ig-NG",
+      "text": "Nnọọ.",
+      "gloss": "Welcome.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "swahili-welcome-001",
+      "language": "Swahili",
+      "locale": "sw-KE",
+      "text": "Karibu.",
+      "gloss": "Welcome.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "zulu-greeting-001",
+      "language": "isiZulu",
+      "locale": "zu-ZA",
+      "text": "Sawubona.",
+      "gloss": "Hello.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "xhosa-greeting-001",
+      "language": "isiXhosa",
+      "locale": "xh-ZA",
+      "text": "Molo.",
+      "gloss": "Hello.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "afrikaans-welcome-001",
+      "language": "Afrikaans",
+      "locale": "af-ZA",
+      "text": "Welkom.",
+      "gloss": "Welcome.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "nigerian-english-001",
+      "language": "Nigerian English",
+      "locale": "en-NG",
+      "text": "Good morning. How are you doing today?",
+      "gloss": "Accent and rhythm evaluation prompt.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "ghanaian-english-001",
+      "language": "Ghanaian English",
+      "locale": "en-GH",
+      "text": "Good morning. How are you doing today?",
+      "gloss": "Accent and rhythm evaluation prompt.",
+      "reviewStatus": "needs-native-speaker-review"
+    },
+    {
+      "id": "kenyan-english-001",
+      "language": "Kenyan English",
+      "locale": "en-KE",
+      "text": "Good morning. How are you doing today?",
+      "gloss": "Accent and rhythm evaluation prompt.",
+      "reviewStatus": "needs-native-speaker-review"
+    }
+  ],
+  "scorecard": {
+    "pronunciation": {
+      "scale": "1-5"
+    },
+    "intelligibility": {
+      "scale": "1-5"
+    },
+    "naturalness": {
+      "scale": "1-5"
+    },
+    "prosody": {
+      "scale": "1-5"
+    },
+    "codeSwitching": {
+      "scale": "1-5",
+      "applicableWhenMixedLanguage": true
+    },
+    "nativeReviewerNotes": {
+      "type": "string"
+    },
+    "providerVoiceId": {
+      "type": "string"
+    },
+    "providerVersion": {
+      "type": "string"
+    },
+    "evaluatedAt": {
+      "type": "date-time"
+    }
+  }
+}
