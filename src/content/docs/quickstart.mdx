@@ -1,0 +1,31 @@
+---
+title: Quickstart
+description: Install and use the Presenter SDK.
+---
+
+## Requirements
+
+- Node.js 22 or later.
+- A TypeScript project.
+- A supported runtime for the provider you configure.
+
+## Install
+
+```bash
+npm install @aktcloud/producttspresentersdk
+```
+
+## Build from source
+
+```bash
+npm ci
+npm run typecheck
+npm test
+npm run build
+```
+
+The published package exports the root entry point plus `./tts`, `./telemetry` and `./relay`. Check the package's current export map before relying on any additional subpath.
+
+## Important deployment note
+
+The repository's OpenAPI file currently contains a placeholder hosted server URL. Do not send production traffic to that placeholder. Configure and verify your own relay URL and secrets before deploying.
