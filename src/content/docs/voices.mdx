@@ -1,0 +1,25 @@
+---
+title: Voice catalogue
+description: Voice metadata included with Presenter.
+---
+
+The bundled Edge catalogue is generated metadata, not a guarantee of provider availability or naturalness for every language.
+
+The repository currently labels its catalogue as 318 voices across 142 languages. Examples relevant to African languages and accents include:
+
+| Locale | Example voice IDs | Notes |
+|---|---|---|
+| Swahili (Kenya) | `sw-KE-ZuriNeural` | Verify live availability |
+| Swahili (Tanzania) | `sw-TZ-DaudiNeural` | Verify live availability |
+| Afrikaans (South Africa) | `af-ZA-AdriNeural`, `af-ZA-WillemNeural` | Verify live availability |
+| Hausa (Nigeria) | `ha-NG-ZainabNeural`, `ha-NG-AbubakarNeural` | Verify live availability |
+| Igbo (Nigeria) | `ig-NG-AdaezeNeural`, `ig-NG-ChukwudiNeural` | Verify live availability |
+| Yoruba (Nigeria) | `yo-NG-DerayoNeural`, `yo-NG-AkinNeural` | Verify live availability |
+| Zulu (South Africa) | `zu-ZA-ThandoNeural`, `zu-ZA-ThembaNeural` | Verify live availability |
+| Xhosa (South Africa) | `xh-ZA-ThandiweNeural`, `xh-ZA-SiyabulelaNeural` | Verify live availability |
+| Nigerian Pidgin | `pcm-NG-EmekaNeural`, `pcm-NG-ChiomaNeural` | Provider and locale support must be checked |
+| Nigerian English | `en-NG-AbeoNeural`, `en-NG-EzinneNeural` | Accent quality requires human evaluation |
+| Kenyan English | `en-KE-AsiliaNeural`, `en-KE-ChilembaNeural` | Accent quality requires human evaluation |
+| Tanzanian English | `en-TZ-ElimuNeural`, `en-TZ-ImaniNeural` | Accent quality requires human evaluation |
+
+A voice being present in the bundled list does not prove that the underlying provider still accepts it. The catalogue must be refreshed and exercised in provider integration tests before making live availability claims.
