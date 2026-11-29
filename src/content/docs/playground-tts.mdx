@@ -1,0 +1,59 @@
+---
+title: Speech preview
+description: Try speech voices available in your browser.
+---
+
+This playground uses the browser's built-in Web Speech API. It does not call the Presenter relay, consume provider credits or upload text/audio.
+
+<label for="preview-text">Text to speak</label>
+<textarea id="preview-text" rows="4">Welcome. Akwaaba. Jambo. Ẹ káàbọ̀. Barka da zuwa.</textarea>
+
+<label for="preview-voice">Available browser voice</label>
+<select id="preview-voice"><option>Loading available voices…</option></select>
+
+<div class="playground-actions">
+  <button id="preview-speak" type="button">Speak</button>
+  <button id="preview-stop" type="button">Stop</button>
+  <button id="preview-refresh" type="button">Refresh voices</button>
+</div>
+<p id="preview-status" role="status" aria-live="polite">Checking browser speech support…</p>
+
+<script>
+  const select = document.querySelector('#preview-voice');
+  const status = document.querySelector('#preview-status');
+  const refresh = () => {
+    if (!('speechSynthesis' in window)) {
+      status.textContent = 'This browser does not expose speechSynthesis.';
+      select.replaceChildren(new Option('Browser speech unavailable', ''));
+      return;
+    }
+    const voices = speechSynthesis.getVoices();
+    select.replaceChildren(...voices.map((voice) => {
+      const option = new Option(`${voice.name} — ${voice.lang}`, voice.voiceURI);
+      return option;
+    }));
+    status.textContent = voices.length
+      ? `${voices.length} browser voices available. Availability depends on this device and installed speech packs.`
+      : 'No voices returned yet. Try Refresh voices.';
+  };
+  document.querySelector('#preview-refresh').addEventListener('click', refresh);
+  if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', refresh);
+  document.querySelector('#preview-speak').addEventListener('click', () => {
+    if (!('speechSynthesis' in window)) return;
+    const voice = speechSynthesis.getVoices().find((item) => item.voiceURI === select.value);
+    const utterance = new SpeechSynthesisUtterance(document.querySelector('#preview-text').value);
+    if (voice) { utterance.voice = voice; utterance.lang = voice.lang; }
+    utterance.onstart = () => status.textContent = 'Speaking with the selected browser voice.';
+    utterance.onend = () => status.textContent = 'Playback complete.';
+    utterance.onerror = (event) => status.textContent = `Speech error: ${event.error}`;
+    speechSynthesis.cancel();
+    speechSynthesis.speak(utterance);
+  });
+  document.querySelector('#preview-stop').addEventListener('click', () => {
+    speechSynthesis.cancel();
+    status.textContent = 'Playback stopped.';
+  });
+  refresh();
+</script>
+
+This is deliberately labelled a browser preview. A provider-backed African-language playground will be enabled only after the relay has a verified public deployment, safe authentication, quota controls and live integration tests.
