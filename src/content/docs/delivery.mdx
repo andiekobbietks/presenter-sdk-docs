@@ -1,0 +1,18 @@
+---
+title: CI and release
+description: Continuous integration, documentation deployment and release gates.
+---
+
+The repository already has CI jobs for linting, typechecking, tests with an 80% line-coverage gate, dependency audit, CodeQL, Semgrep, SBOM generation, build and ontology validation.
+
+The documentation site is additive and can be built independently:
+
+```bash
+cd docs-site
+npm install
+npm run build
+```
+
+The public release pipeline must additionally validate the OpenAPI contract, build the docs site, run browser tests for the playgrounds, upload preview artifacts and deploy only from the protected default branch after required checks pass.
+
+A successful docs build is not evidence that the speech relay is deployed or that external voice providers are reachable.
