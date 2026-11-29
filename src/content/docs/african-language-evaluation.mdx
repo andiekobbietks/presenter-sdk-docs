@@ -1,0 +1,45 @@
+---
+title: African language evaluation
+description: A reproducible, native-speaker-reviewed evaluation plan for African languages and English varieties.
+---
+
+## Why this exists
+
+A voice appearing in a provider catalogue is not proof that it speaks a language well. Presenter separates catalogue metadata, provider availability and measured voice quality.
+
+The initial fixture corpus is deliberately small and explicitly marked **needs native-speaker review**. It must not be used as proof of translations, accent fidelity or production support.
+
+[View the versioned evaluation fixture](https://github.com/andiekobbietks/productTsPresenterSdk/blob/master/docs-site/src/content/docs/fixtures/african-language-evaluation.json).
+
+## Evaluation dimensions
+
+Each sample should be rated by at least two fluent speakers, with disagreements recorded rather than averaged away:
+
+- Pronunciation: phoneme and word accuracy, including diacritics.
+- Intelligibility: can listeners reliably understand the utterance without seeing the text?
+- Naturalness: does the speech sound fluent rather than mechanically assembled?
+- Prosody: stress, rhythm, tone and phrase boundaries.
+- Code-switching: whether language changes are pronounced and segmented appropriately.
+- Accent fidelity: whether the English variety is recognisable without caricature.
+
+## Required test protocol
+
+1. Confirm each prompt, orthography and gloss with a native or fluent language reviewer.
+2. Record consent and reviewer provenance. Do not collect or publish voice recordings without explicit permission.
+3. Run the exact same prompt through each candidate provider and voice ID.
+4. Record provider/model/version, locale, settings, timestamp, latency and error.
+5. Randomise playback order for blind listening.
+6. Score each dimension from 1 to 5 and collect free-text notes.
+7. Repeat with code-switched and longer natural utterances before making a support claim.
+8. Publish only aggregate findings and approved sample audio.
+
+## Current status
+
+No African language or regional English variety is certified by this fixture alone. Akan/Twi, Fante and Ghanaian English remain explicit evaluation priorities. The current browser preview only exposes voices installed on the visitor's device; it does not prove that Presenter or its remote providers can synthesise these samples.
+
+## Accessibility and ethical requirements
+
+- Never imitate a named individual or claim a voice represents an entire country or ethnic group.
+- Provide text alternatives and captions for every audio sample.
+- Make voice, rate and playback controls user-accessible.
+- Respect provider terms and local data-protection requirements.
