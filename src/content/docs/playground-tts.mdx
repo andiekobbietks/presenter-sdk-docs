@@ -18,42 +18,6 @@ This playground uses the browser's built-in Web Speech API. It does not call the
 </div>
 <p id="preview-status" role="status" aria-live="polite">Checking browser speech support…</p>
 
-<script>
-  const select = document.querySelector('#preview-voice');
-  const status = document.querySelector('#preview-status');
-  const refresh = () => {
-    if (!('speechSynthesis' in window)) {
-      status.textContent = 'This browser does not expose speechSynthesis.';
-      select.replaceChildren(new Option('Browser speech unavailable', ''));
-      return;
-    }
-    const voices = speechSynthesis.getVoices();
-    select.replaceChildren(...voices.map((voice) => {
-      const option = new Option(`${voice.name} — ${voice.lang}`, voice.voiceURI);
-      return option;
-    }));
-    status.textContent = voices.length
-      ? `${voices.length} browser voices available. Availability depends on this device and installed speech packs.`
-      : 'No voices returned yet. Try Refresh voices.';
-  };
-  document.querySelector('#preview-refresh').addEventListener('click', refresh);
-  if ('speechSynthesis' in window) speechSynthesis.addEventListener('voiceschanged', refresh);
-  document.querySelector('#preview-speak').addEventListener('click', () => {
-    if (!('speechSynthesis' in window)) return;
-    const voice = speechSynthesis.getVoices().find((item) => item.voiceURI === select.value);
-    const utterance = new SpeechSynthesisUtterance(document.querySelector('#preview-text').value);
-    if (voice) { utterance.voice = voice; utterance.lang = voice.lang; }
-    utterance.onstart = () => status.textContent = 'Speaking with the selected browser voice.';
-    utterance.onend = () => status.textContent = 'Playback complete.';
-    utterance.onerror = (event) => status.textContent = `Speech error: ${event.error}`;
-    speechSynthesis.cancel();
-    speechSynthesis.speak(utterance);
-  });
-  document.querySelector('#preview-stop').addEventListener('click', () => {
-    speechSynthesis.cancel();
-    status.textContent = 'Playback stopped.';
-  });
-  refresh();
-</script>
+<script is:inline src="/productTsPresenterSdk/playground.js"></script>
 
 This is deliberately labelled a browser preview. A provider-backed African-language playground will be enabled only after the relay has a verified public deployment, safe authentication, quota controls and live integration tests.
