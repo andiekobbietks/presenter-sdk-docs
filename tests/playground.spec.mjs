@@ -37,3 +37,23 @@ test('speech preview loads voices and exposes accessible playback controls', asy
   await page.getByRole('button', { name: 'Stop' }).click();
   await expect(page.locator('#preview-status')).toContainText('Playback stopped.');
 });
+
+
+test('speech preview remains usable on a narrow mobile viewport', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.addInitScript(() => {
+    const voices = [{ name: 'Test Ghanaian English', lang: 'en-GH', voiceURI: 'test-en-gh' }];
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: { getVoices: () => voices, speak: (utterance) => utterance.onend?.(), cancel: () => {}, addEventListener: () => {} },
+    });
+    window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
+  });
+  await page.goto('/productTsPresenterSdk/playground-tts/');
+  await expect(page.getByRole('heading', { name: 'Speech preview' })).toBeVisible();
+  await expect(page.locator('#preview-text')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Speak' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Stop' })).toBeVisible();
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
+  expect(overflow).toBe(false);
+});
