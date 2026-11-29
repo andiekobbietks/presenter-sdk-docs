@@ -1,0 +1,18 @@
+---
+title: Architecture
+description: How the Presenter SDK is organised.
+---
+
+The repository separates several concerns:
+
+| Layer | Location | Responsibility |
+|---|---|---|
+| Narration engine | `presentersdk/narration-engine` | Synthesis orchestration and audio cache |
+| Provider adapters | `presentersdk/providers` | Cloud and local provider contracts |
+| Capabilities | `presentersdk/capabilities` | Resilience, tours, highlighting and analytics |
+| Quota | `presentersdk/quota` | Usage and quota decisions |
+| Relay | `presentersdk/relay` | HTTP interface implemented with Hono |
+| Voice catalogue | `presentersdk/voiceCatalog.ts` | Bundled Edge voice metadata |
+| Android | `android` | Kotlin implementation and Android UI |
+
+The current relay implementation and OpenAPI contract are not yet fully aligned. In particular, authentication, error responses, route inventory and server URLs require reconciliation before the API reference can be treated as a production contract.
