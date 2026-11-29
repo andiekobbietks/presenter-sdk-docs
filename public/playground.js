@@ -1,7 +1,9 @@
 (() => {
   const select = document.querySelector('#preview-voice');
   const status = document.querySelector('#preview-status');
-  if (!select || !status) return;
+  if (!select || !status) {
+    return;
+  }
 
   const refresh = () => {
     if (!('speechSynthesis' in window)) {
@@ -21,7 +23,9 @@
   document.querySelector('#preview-refresh')?.addEventListener('click', refresh);
   window.speechSynthesis?.addEventListener('voiceschanged', refresh);
   document.querySelector('#preview-speak')?.addEventListener('click', () => {
-    if (!('speechSynthesis' in window)) return;
+    if (!('speechSynthesis' in window)) {
+      return;
+    }
     const voice = window.speechSynthesis.getVoices().find((item) => item.voiceURI === select.value);
     const utterance = new SpeechSynthesisUtterance(document.querySelector('#preview-text')?.value || '');
     if (voice) {
