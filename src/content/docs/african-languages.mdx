@@ -1,0 +1,21 @@
+---
+title: African language coverage
+description: African languages and English varieties in the Presenter catalogue.
+---
+
+## Current catalogue coverage
+
+The repository contains entries for Afrikaans, Amharic, Hausa, Igbo, Swahili, Yoruba, Zulu, Xhosa and Nigerian Pidgin, alongside regional English locales including Nigeria, Kenya and Tanzania.
+
+## What is not yet proven
+
+- Ghanaian English is not represented as a dedicated `en-GH` Edge locale in the inspected catalogue.
+- Ghanaian Twi and Fante are not present as first-class Edge voice entries.
+- A locale label does not demonstrate accent fidelity, pronunciation quality or code-switching ability.
+- Browser-native voices vary by operating system and installed speech packs.
+
+## Evaluation plan
+
+A release-quality language claim needs a versioned test corpus, native-speaker review, pronunciation checks, intelligibility scoring and documented limitations. Include orthographic coverage such as `ɛ` and `ɔ` for Akan test material, but do not claim Akan support until a provider actually produces and passes those evaluations.
+
+Use the [speech preview](/productTsPresenterSdk/playground-tts/) to inspect voices exposed by the current browser. It is a local browser capability preview, not a test of the remote SDK relay.
