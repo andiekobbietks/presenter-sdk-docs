@@ -1,0 +1,10 @@
+---
+title: Provider behaviour
+description: Provider abstraction, fallback and operational caveats.
+---
+
+Presenter defines a common provider interface and contains Edge, Azure, Google Cloud, AWS and local-LLM adapter modules. The unified narration engine also references Gemini and Web Speech.
+
+Do not interpret this as proof that every adapter is fully configured or production-tested. A provider is usable only when its credentials, region, runtime compatibility, quotas and error handling have been verified.
+
+Before enabling automatic fallback, preserve the selected voice and language where possible, disclose provider changes, avoid silent quality downgrades, and distinguish transient capacity errors from invalid requests and exhausted quotas.
