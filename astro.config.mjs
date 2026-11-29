@@ -4,7 +4,6 @@ import starlight from '@astrojs/starlight';
 export default defineConfig({
   site: 'https://andiekobbietks.github.io',
   base: '/productTsPresenterSdk',
-  base: '/productTsPresenterSdk',
   integrations: [starlight({
     title: 'Presenter SDK',
     description: 'Portable voice, narration and guided-experience infrastructure.',
