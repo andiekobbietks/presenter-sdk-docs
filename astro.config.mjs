@@ -1,0 +1,38 @@
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+
+export default defineConfig({
+  site: 'https://andiekobbietks.github.io',
+  base: '/productTsPresenterSdk',
+  integrations: [starlight({
+    title: 'Presenter SDK',
+    description: 'Portable voice, narration and guided-experience infrastructure.',
+    customCss: ['./src/styles/custom.css'],
+    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/andiekobbietks/productTsPresenterSdk' }],
+    sidebar: [
+      { label: 'Start here', items: [
+        { label: 'Overview', slug: 'index' },
+        { label: 'Quickstart', slug: 'quickstart' },
+        { label: 'Architecture', slug: 'architecture' },
+      ]},
+      { label: 'Voice & language', items: [
+        { label: 'Voice catalogue', slug: 'voices' },
+        { label: 'African language coverage', slug: 'african-languages' },
+        { label: 'Provider behaviour', slug: 'providers' },
+      ]},
+      { label: 'API reference', items: [
+        { label: 'OpenAPI contract', slug: 'api' },
+        { label: 'Errors, limits & retries', slug: 'reliability' },
+      ]},
+      { label: 'Playgrounds', items: [
+        { label: 'Speech preview', slug: 'playground-tts' },
+        { label: 'Narration & tours', slug: 'playground-tours' },
+      ]},
+      { label: 'Engineering', items: [
+        { label: 'Security', slug: 'security' },
+        { label: 'CI and release', slug: 'delivery' },
+        { label: 'Decision records', slug: 'decisions' },
+      ]},
+    ],
+  })],
+});
