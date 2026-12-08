@@ -1,12 +1,12 @@
 openapi: 3.0.3
 info:
-  title: Presenter TTS SDK — Relay API
+  title: Presenter TTS SDK: Relay API
   description: |
     OpenAPI specification for the Presenter TTS SDK relay endpoints.
     This is the single source of truth for both web (TypeScript) and Android (Kotlin)
     platforms. Generate client SDKs from this spec.
 
-    The relay exposes Edge TTS, Gemini proxy TTS and batch synthesis routes. Browser Web Speech is a client-side capability and is not a relay endpoint.
+    The relay exposes neural TTS, Gemini proxy TTS and batch synthesis routes. Public edition: provider-identifying names in this copy are generalised. Browser Web Speech is a client-side capability and is not a relay endpoint.
 
     ## Authentication
     The current relay source does not enforce bearer authentication. Treat it as an unauthenticated development service and do not expose it to untrusted networks until the authentication hardening work is complete.
@@ -24,7 +24,7 @@ info:
     url: https://opensource.org/licenses/MIT
   contact:
     name: Presenter SDK
-    url: https://github.com/andiekobbietks/productTsPresenterSdk
+    url: https://github.com/andiekobbietks/presenter-sdk-docs
 
 security: []
 
@@ -44,20 +44,20 @@ paths:
         '503':
           description: Relay is degraded (no available keys)
 
-  /api/v1/tts/edge:
+  /api/v1/tts/neural:
     post:
-      summary: Edge Neural TTS synthesis
+      summary: Neural TTS synthesis
       description: |
-        Synthesizes speech using Microsoft Edge's neural TTS service.
+        Synthesizes speech using a neural TTS provider reached through the relay.
         Returns MP3 audio binary. Free, 400+ voices, 100+ languages.
         No API key required.
-      operationId: synthesizeEdgeTTS
+      operationId: synthesizeNeuralTTS
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/EdgeTTSRequest'
+              $ref: '#/components/schemas/NeuralTTSRequest'
       responses:
         '200':
           description: Audio synthesized successfully
@@ -69,7 +69,7 @@ paths:
           headers:
             X-Provider:
               schema: { type: string }
-              description: "edge-tts-native"
+              description: "neural-tts-native"
             X-Duration:
               schema: { type: number }
               description: Estimated duration in seconds
@@ -158,12 +158,12 @@ components:
         providers:
           type: array
           items: { type: string }
-          example: [edge-tts-native, gemini-proxy]
+          example: [neural-tts-native, gemini-proxy]
         runtime:
           type: string
           enum: [cloudflare-workers, node]
 
-    EdgeTTSRequest:
+    NeuralTTSRequest:
       type: object
       required: [text]
       properties:
@@ -174,7 +174,7 @@ components:
         voiceId:
           type: string
           default: en-GB-SoniaNeural
-          description: Edge voice short name
+          description: Neural voice short name
           example: en-GB-SoniaNeural
         outputFormat:
           type: string
@@ -285,7 +285,7 @@ components:
           example: en-GB
         provider:
           type: string
-          enum: [edge, gemini, webspeech]
+          enum: [neural, gemini, webspeech]
         style:
           type: string
           example: warm
@@ -303,7 +303,7 @@ components:
           format: binary
         provider:
           type: string
-          enum: [edge, gemini, webspeech]
+          enum: [neural, gemini, webspeech]
         voiceId:
           type: string
         duration:
