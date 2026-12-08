@@ -24,7 +24,7 @@ test('speech preview loads voices and exposes accessible playback controls', asy
     window.__speechPreviewTestState = state;
   });
 
-  await page.goto('/productTsPresenterSdk/playground-tts/');
+  await page.goto('/presenter-sdk-docs/playground-tts/');
   await expect(page.getByRole('heading', { name: 'Speech preview' })).toBeVisible();
   const voiceSelect = page.locator('#preview-voice');
   await expect(voiceSelect.locator('option')).toHaveCount(2);
@@ -49,7 +49,7 @@ test('speech preview remains usable on a narrow mobile viewport', async ({ page 
     });
     window.SpeechSynthesisUtterance = class { constructor(text) { this.text = text; } };
   });
-  await page.goto('/productTsPresenterSdk/playground-tts/');
+  await page.goto('/presenter-sdk-docs/playground-tts/');
   await expect(page.getByRole('heading', { name: 'Speech preview' })).toBeVisible();
   await expect(page.locator('#preview-text')).toBeVisible();
   await expect(page.getByRole('button', { name: 'Speak' })).toBeVisible();
