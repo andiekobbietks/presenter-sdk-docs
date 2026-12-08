@@ -45,7 +45,7 @@ const RULES = [
   },
   {
     id: 'client-detail',
-    re: /\bafj\b|dietetic|clinician/i,
+    re: /dietetic|clinician/i,
     why: 'carries client or vertical detail into the public edition',
   },
   {

@@ -30,7 +30,7 @@ export default defineConfig({
         { label: 'Narration & tours', slug: 'playground-tours' },
       ]},
       { label: 'Case study', items: [
-        { label: 'AKCloud Design Editor', slug: 'case-study-akcloud' },
+        { label: 'AFJ Cardiff, Movement as Memory', slug: 'case-study-afj-cardiff' },
       ]},
       { label: 'Engineering', items: [
         { label: 'Security', slug: 'security' },

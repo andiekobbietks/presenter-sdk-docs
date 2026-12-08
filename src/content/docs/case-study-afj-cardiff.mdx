@@ -1,0 +1,42 @@
+---
+title: "Case study: AFJ Cardiff, Movement as Memory"
+description: An event site with narrated interaction galleries, shipped as a static build.
+---
+
+**Movement as Memory** was AFJ Cardiff's fifth anniversary event: the premiere of an original documentary on Afro dance, a panel talk, live performances and a fashion show at Dance House | Tŷ Dawns, Wales Millennium Centre, Cardiff, on 5 December 2026. The venue held 220 people.
+
+Public page: [andiekobbietks.github.io/AFJCardiff-Movement-as-Memory](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/)
+
+## What the site has to do
+
+The page is a single static build with no backend: an eight section landing page, six routed views, an agenda builder, a 220 place capacity grid, a door side ticket scanner and a badge maker. It runs on GitHub Pages, so every feature has to work without a server.
+
+That constraint shaped the narration. Every interactive element has a short spoken explanation, and there are 32 of them: 23 interaction videos and 9 screenshot explainers, across 55 media files in total.
+
+## Narration without a runtime service
+
+The narration is pre-generated, not synthesised in the visitor's browser. Each clip is a recorded MP3, muxed into its video as Opus, and played through a CDN hosted gallery that needs no build step.
+
+The trade is deliberate. Visitors get the same voice on every device, including older phones with poor browser speech support, and the page sends no text to any service. The cost is that changing the wording means regenerating the audio, so the narration script lives in the repository beside the page it describes.
+
+## The defect the project found and fixed
+
+Four of the videos played only the first few seconds of their narration. The full audio existed and was correct; the video carried a truncated copy.
+
+The cause was mechanical. The muxing command passed the video and the audio but no explicit stream map, so the encoder selected the short audio track already inside the source video, and the `-shortest` flag ended the output at that track's length. For the hero clip, 10.16 seconds of audio survived out of 19.44.
+
+The fix was to remux every video with explicit stream mapping, copying the video stream and re-encoding only the audio. Afterwards all 23 clips matched their source audio within 0.02 seconds. Measured loudness across the media set sat between minus 18 and minus 20 LUFS with true peaks between minus 4.0 and minus 5.7 dBFS, so no normalisation pass was applied.
+
+That is the kind of defect a video gallery hides well: it looks like a design choice until someone measures the durations.
+
+## How this relates to Presenter
+
+The narration was produced with the same British English neural voice and the same script to audio workflow that Presenter packages. Presenter was not a runtime dependency of the event site, and it did not need to be: a static build should not ship a speech SDK it never calls.
+
+The decision to keep the SDK private is recorded in that project as ADR-0005. No package was published, and the event site exposes nothing about the SDK to its visitors.
+
+You can try the browser speech path that the event site deliberately avoided in the [speech preview](/playground-tts/).
+
+## What this case study does not claim
+
+The event has taken place, so the page is now an archive rather than a live ticket service. The clips were not rated by native speakers, so they are not evidence of language or accent quality. The narration is pre-recorded, which means a copy change requires new audio rather than a text edit.
