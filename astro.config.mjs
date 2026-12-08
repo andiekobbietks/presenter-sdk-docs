@@ -29,6 +29,9 @@ export default defineConfig({
         { label: 'Speech preview', slug: 'playground-tts' },
         { label: 'Narration & tours', slug: 'playground-tours' },
       ]},
+      { label: 'Case study', items: [
+        { label: 'AKCloud Design Editor', slug: 'case-study-akcloud' },
+      ]},
       { label: 'Engineering', items: [
         { label: 'Security', slug: 'security' },
         { label: 'CI and release', slug: 'delivery' },

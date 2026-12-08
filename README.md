@@ -1,8 +1,9 @@
 # Presenter SDK documentation (public site)
 
 Public documentation site for the Presenter TTS SDK: guides, voice and
-provider references, the OpenAPI contract, and a browser speech-preview
-playground. Built with Astro Starlight and published as static files.
+provider references, the OpenAPI contract, a browser speech-preview
+playground, and a case study of a product that uses the SDK. Built with
+Astro Starlight and published as static files.
 
 Live site: https://andiekobbietks.github.io/presenter-sdk-docs/
 

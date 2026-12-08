@@ -53,6 +53,21 @@ const RULES = [
     re: /\b(?:\d{1,3}\.){3}\d{1,3}\b/,
     why: 'publishes a network address',
   },
+  {
+    id: 'secret-name',
+    re: /\b(?:LOVABLE_API_KEY|SUPABASE_SERVICE_ROLE_KEY)\b|service[- ]role key/i,
+    why: 'names a server-side secret',
+  },
+  {
+    id: 'builder-workspace',
+    re: /lovable\.dev\/projects|[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/i,
+    why: 'links or identifies a private builder workspace',
+  },
+  {
+    id: 'private-clone',
+    re: /git clone[^\n]*creative-compute-switchboard/i,
+    why: 'tells readers to clone a private repository',
+  },
 ];
 
 function walk(target, out) {

@@ -1,0 +1,96 @@
+---
+title: "Case study: AKCloud Design Editor"
+description: A browser design editor that narrates its own interface with Presenter.
+---
+
+**AKCloud Design Editor** is a browser-based workspace that turns AI-generated raster images into editable vector artwork, then prepares that artwork for print and digital use. It began under the working name `creative-compute-switchboard`.
+
+> **Status:** development preview, version 0.1.0. This is pre-1.0 software: interfaces, persistence formats and provider integrations may change.
+
+The live preview is [creative-compute-switchboard.lovable.app](https://creative-compute-switchboard.lovable.app).
+
+{/* BEGIN GENERATED: source */}
+Content follows the project README at commit `27226b8` (2 December 2026). Re-run `node scripts/sync-case-study.mjs` after the README changes.
+{/* END GENERATED: source */}
+
+## The workflow it supports
+
+1. **Import or generate.** Upload raster artwork, or generate an image through a configured provider.
+2. **Trace to vector.** Trace in the browser with ImageTracer.js, or use the bundled VTracer WebAssembly engine for mask-based tracing.
+3. **Edit layers and paths.** Rename and reorder colour layers, change colours, toggle visibility, and move path endpoints while Bézier handles keep their tangent shape.
+4. **Export.** Write SVG, PNG, JPG, WebP or PDF. PDF output uses vector SVG when it is available.
+5. **Record provenance.** Build an authorship and editing manifest, and keep trade mark preparation notes with the document.
+
+## What works today
+
+{/* BEGIN GENERATED: capabilities */}
+- **Image workspace:** Upload and work with raster artwork in a canvas-oriented editor.
+- **Raster-to-vector tracing:** Use ImageTracer.js for multi-colour tracing or the bundled VTracer WebAssembly engine for mask-based tracing.
+- **Layered tracing:** Segment an image into colour regions and trace editable vector layers. The current implementation supports cutout and stacked topology modes.
+- **Vector editing:** Rename and reorder colour layers, toggle visibility, change colours, delete layers and select individual SVG paths.
+- **Anchor editing:** Move path endpoints by coordinate; cubic and quadratic Bézier end handles move with the endpoint to preserve their local tangent shape.
+- **Undo and redo:** Maintain a bounded in-memory edit history and persist the current editor document in browser local storage.
+- **Export:** Export SVG, PNG, JPG, WebP and PDF. PDF output uses vector SVG when available and otherwise falls back to a raster image.
+- **Artwork provenance:** Build a Schema.org/IPTC-oriented manifest, track selected authorship/editing signals and include user-maintained trade mark preparation notes.
+- **Image generation:** Call the server-side image-generation route through a server-side AI gateway when a server-side key is configured, or route generation to a configured provider endpoint.
+- **Optional Supabase connection:** Use a user-supplied Supabase project for authentication and one-document cloud sync after applying the schema bootstrap in Settings.
+- **Compute-provider settings:** Register endpoints against pipeline stages and select a default provider for a stage.
+{/* END GENERATED: capabilities */}
+
+## What is still maturing
+
+The interface is ahead of some backend integrations. This table states the gap rather than hiding it.
+
+{/* BEGIN GENERATED: limits */}
+| Area | Current behaviour | Not yet production-ready |
+| --- | --- | --- |
+| Authentication | Local demo mode when Supabase is not configured; Supabase Auth when configured | Demo mode accepts any email/password and is not real authentication |
+| Document persistence | Browser local storage; optional Supabase sync for one active document per user | Multi-document workspaces, conflict resolution and version history |
+| Vector tracing | Runs in the browser using ImageTracer.js or VTracer WASM | Large-image performance and broad cross-browser validation |
+| Vector path editing | Layer management and endpoint coordinate editing; Bézier end handles are preserved when moving endpoints | Direct on-canvas anchor dragging, handle editing and broader SVG command compatibility still need validation |
+| Compute providers | Endpoint registry is stored locally; tracing and generation can route to configured defaults | Secure secret storage, authenticated provider calls and full routing for every listed stage |
+| Provider credentials | API-key input is disabled in the current UI | Supabase Vault / server-side secret management |
+| Image generation | Server route uses a server-side AI gateway when configured; a custom generation endpoint can also be selected | Provider-independent billing, quotas and operational guarantees |
+| Account administration | Basic auth and a staging admin surface exist | Production-grade role management and account lifecycle controls |
+{/* END GENERATED: limits */}
+
+## How Presenter is used
+
+Presenter narrates the product itself, not a scripted demo. Section text becomes narration at runtime through `buildSectionNarrationText` and `buildNarrationScript`, so changing the page changes what is spoken without re-recording audio.
+
+Speech comes from `PresenterTTS.synthesize()` when the SDK and a relay are available. Two fallbacks keep the page usable: pre-generated audio for the scripted sections, and the browser's own speech synthesis when neither the relay nor the audio can be reached. In the final fallback, no text leaves the device.
+
+The same caveats apply as in the [speech preview](/playground-tts/): a voice appearing in a catalogue is not proof of quality, and browser voices vary by device and installed speech packs.
+
+## Screenshots
+
+![The editor workspace with canvas, source panel and vector controls](/presenter-sdk-docs/case-study/03-editor-workspace.webp)
+
+*Editor workspace: canvas, source panel and vector controls.*
+
+![Traced artwork as an editable vector document](/presenter-sdk-docs/case-study/06-vector-trace-complete.webp)
+
+*Trace complete: the artwork becomes an editable vector document.*
+
+![Vector layer list and controls](/presenter-sdk-docs/case-study/07-vector-layers.webp)
+
+*Vector layers: visibility, order and edits.*
+
+These captures come from the project's Playwright visual-evidence workflow, run against a local demo application and a deterministic fixture image.
+
+## Technology
+
+{/* BEGIN GENERATED: technology */}
+- **Application:** React 19, TypeScript, TanStack Start and TanStack Router
+- **Build tooling:** Vite 8 and the the project TanStack configuration
+- **Styling and components:** Tailwind CSS 4, shadcn-style components and Radix UI
+- **State:** Zustand and browser local storage
+- **Tracing:** ImageTracer.js and bundled VTracer WebAssembly
+- **Exports:** jsPDF and svg2pdf.js
+- **Optional backend:** Supabase Auth and Postgres
+- **Package manager:** Bun; `bun.lock` is the committed dependency lockfile
+{/* END GENERATED: technology */}
+
+## What this case study does not claim
+
+The project is a development preview. It does not yet provide multi-document workspaces, concurrent-edit resolution, production-grade account administration or server-side secret storage. Treat the live preview as an evaluation environment, not a service to hold real client artwork without first reviewing the project's security notes.
