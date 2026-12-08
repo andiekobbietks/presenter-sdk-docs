@@ -75,6 +75,8 @@ const media = (slug: string, ext: string) =>
   `${base}akcloud-walkthrough/${slug}.${ext}`;
 ---
 
+<link rel="stylesheet" href="https://cdn.plyr.io/3.7.8/plyr.css" />
+
 <section class="ak-tour" aria-label="AKCloud onboarding walkthrough recordings">
   <div class="ak-tour__bar">
     <button type="button" class="ak-tour__nav" data-ak-prev aria-label="Previous screen">
@@ -91,20 +93,29 @@ const media = (slug: string, ext: string) =>
   <figure class="ak-tour__figure">
     <video
       data-ak-video
-      src={media(first.slug, 'webm')}
       poster={media(first.slug, 'webp')}
       controls
       playsinline
-      preload="metadata"
+      preload="none"
     >
-      Your browser does not support video. The transcript below carries the
-      same narration.
+      <source data-ak-video-source src={media(first.slug, 'webm')} type="video/webm" />
+      Your browser does not support video. Use the narration audio player
+      below, or read the transcript.
     </video>
     <figcaption>
       <strong data-ak-title>{first.title}</strong>
       <span data-ak-meta></span>
     </figcaption>
   </figure>
+
+  <div class="ak-tour__audiowrap">
+    <p class="ak-tour__audiolabel">Narration audio only</p>
+    <audio data-ak-audio controls preload="none">
+      <source data-ak-audio-source src={media(first.slug, 'mp3')} type="audio/mp3" />
+      Your browser does not support audio playback. The transcript below
+      carries the same text.
+    </audio>
+  </div>
 
   <div class="ak-tour__controls">
     <button type="button" class="ak-tour__playall" data-ak-playall>
@@ -119,6 +130,12 @@ const media = (slug: string, ext: string) =>
     <p data-ak-transcript>{first.transcript}</p>
     <footer>Transcript of the recording above.</footer>
   </blockquote>
+
+  <p class="ak-tour__credit">
+    Players powered by <a href="https://github.com/sampotts/plyr">Plyr</a>. If
+    the recording player stays silent in your browser, use the narration audio
+    player above it: same voice, same words.
+  </p>
 
   <ol class="ak-tour__index">
     {
@@ -196,6 +213,23 @@ const media = (slug: string, ext: string) =>
     font-size: 0.9rem;
     color: var(--sl-color-text-accent);
   }
+  .ak-tour__audiowrap {
+    margin-top: 1rem;
+  }
+  .ak-tour__audiolabel {
+    margin: 0 0 0.35rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--sl-color-text-accent);
+  }
+  .ak-tour__audiowrap audio {
+    width: 100%;
+  }
+  .ak-tour__credit {
+    font-size: 0.8rem;
+    color: var(--sl-color-text-accent);
+    margin: 0.75rem 0 1rem;
+  }
   .ak-tour__controls {
     display: flex;
     flex-wrap: wrap;
@@ -248,12 +282,33 @@ const media = (slug: string, ext: string) =>
       `${base}akcloud-walkthrough/${slug}.${ext}`;
 
     const video = root.querySelector<HTMLVideoElement>('[data-ak-video]');
+    const videoSource =
+      root.querySelector<HTMLSourceElement>('[data-ak-video-source]');
+    const audio = root.querySelector<HTMLAudioElement>('[data-ak-audio]');
+    const audioSource =
+      root.querySelector<HTMLSourceElement>('[data-ak-audio-source]');
     const title = root.querySelector<HTMLElement>('[data-ak-title]');
     const meta = root.querySelector<HTMLElement>('[data-ak-meta]');
     const counter = root.querySelector<HTMLElement>('[data-ak-counter]');
     const transcript = root.querySelector<HTMLElement>('[data-ak-transcript]');
     const audioLink = root.querySelector<HTMLAnchorElement>('[data-ak-audio-link]');
     const jumpBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-ak-jump]')];
+
+    // Plyr enhancement, as on the AFJ Cardiff gallery. Loaded at runtime so
+    // the build never touches the CDN; native controls stay underneath, so
+    // playback still works if the script is unavailable.
+    function initPlyr() {
+      const plyrWindow = window as unknown as {
+        Plyr?: new (target: Element) => unknown;
+      };
+      if (!plyrWindow.Plyr) return;
+      if (video) new plyrWindow.Plyr(video);
+      if (audio) new plyrWindow.Plyr(audio);
+    }
+    const plyrScript = document.createElement('script');
+    plyrScript.src = 'https://cdn.plyr.io/3.7.8/plyr.js';
+    plyrScript.onload = initPlyr;
+    document.head.appendChild(plyrScript);
 
     let current = 0;
     let playingAll = false;
@@ -272,9 +327,14 @@ const media = (slug: string, ext: string) =>
       });
       if (video) {
         video.poster = media(stop.slug, 'webp');
-        video.src = media(stop.slug, 'webm');
+        video.pause();
+        if (videoSource) videoSource.src = media(stop.slug, 'webm');
         video.load();
-        if (autoplay) video.play().catch(() => {});
+      }
+      if (audio) {
+        if (audioSource) audioSource.src = media(stop.slug, 'mp3');
+        audio.load();
+        if (autoplay) audio.play().catch(() => {});
       }
     }
 
@@ -300,7 +360,7 @@ const media = (slug: string, ext: string) =>
       if (event.key === 'ArrowRight') show(current + 1);
       if (event.key === 'ArrowLeft') show(current - 1);
     });
-    video?.addEventListener('ended', () => {
+    audio?.addEventListener('ended', () => {
       if (playingAll) {
         if (current + 1 >= stops.length) {
           playingAll = false;
