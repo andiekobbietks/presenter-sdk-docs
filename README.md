@@ -1,11 +1,28 @@
-# Presenter documentation site
+# Presenter SDK documentation (public site)
 
-This directory contains the public-facing Astro Starlight documentation.
+Public documentation site for the Presenter TTS SDK: guides, voice and
+provider references, the OpenAPI contract, and a browser speech-preview
+playground. Built with Astro Starlight and published as static files.
+
+Live site: https://andiekobbietks.github.io/presenter-sdk-docs/
+
+## Scope
+
+This repository contains documentation only. The SDK source of truth is a
+separate private repository; this site is its public face. Content here is
+synced from the source repositories by subtree split, so treat edits made
+only here as temporary: land lasting changes in the source first, then
+re-sync.
+
+The speech preview uses your browser's own Web Speech API. It is a local
+device demonstration, not a hosted text-to-speech service, voice catalogue
+guarantee, provider certification, or evidence that a language or accent is
+supported. African language fixtures remain explicitly unreviewed until
+native or fluent speakers complete the documented evaluation protocol.
 
 ## Local development
 
 ```bash
-cd docs-site
 npm install
 npm run dev
 ```
@@ -19,23 +36,19 @@ npx playwright install chromium
 npx playwright test --config=playwright.config.mjs
 ```
 
-The repository-level documentation workflow runs Astro diagnostics, a production build, browser tests for the speech preview (including a narrow mobile viewport), OpenAPI linting, and a check that documented OpenAPI paths exist in the Hono relay.
+The publishing workflow runs the same checks (Astro diagnostics, production
+build, browser speech-preview tests including a narrow mobile viewport) and
+then deploys `dist/` to GitHub Pages.
 
-## GitHub Pages publishing
+## Publishing
 
-The workflow is configured to deploy `docs-site/dist` from the `master` branch using GitHub's Pages artifact and deployment actions. Before enabling publication:
+Pushes to `main` build and deploy automatically (`.github/workflows/pages.yml`,
+GitHub Actions as the Pages source). The project base path is
+`/presenter-sdk-docs`; keep `astro.config.mjs`, the playground script tag,
+and the Scalar spec URL in step with the repository name.
 
-1. Decide that the repository and all content are intended to be public. The current repository is private.
-2. In repository Settings → Pages, select GitHub Actions as the build and deployment source.
-3. Ensure the repository plan and organisation policy permit Pages for this repository.
-4. Confirm the `github-pages` environment permits the deployment workflow.
-5. Merge the documentation PR to `master`; the workflow deploys only after all documentation checks pass.
-6. Verify the published project URL, canonical URLs, navigation, links, accessibility, and mobile layout.
+## Contract
 
-The configured project-site base path is `/productTsPresenterSdk`. Do not change it unless the deployment host or custom-domain strategy changes.
-
-## Important scope boundary
-
-The speech preview uses the visitor's browser Web Speech API. It is a local device capability demonstration, not a hosted TTS service, guaranteed voice catalogue, provider certification, or evidence that a language/accent is supported. African language fixtures are explicitly unreviewed until native/fluent speakers complete the documented evaluation protocol.
-
-Do not publish private provider credentials, personal data, unlicensed recordings, or voice samples without documented consent and rights clearance.
+`openapi.yaml` at the repository root is the published copy of the API
+contract rendered on the API reference page. It is synced from the source
+repository; do not edit it here without syncing the source.
