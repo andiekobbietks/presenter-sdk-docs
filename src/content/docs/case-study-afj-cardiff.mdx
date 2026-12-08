@@ -3,6 +3,8 @@ title: "Case study: AFJ Cardiff, Movement as Memory"
 description: An event site with narrated interaction galleries, shipped as a static build.
 ---
 
+import AfjTour from '../../components/AfjTour.astro';
+
 **Movement as Memory** was AFJ Cardiff's fifth anniversary event: the premiere of an original documentary on Afro dance, a panel talk, live performances and a fashion show at Dance House | Tŷ Dawns, Wales Millennium Centre, Cardiff, on 5 December 2026. The venue held 220 people.
 
 Public page: [andiekobbietks.github.io/AFJCardiff-Movement-as-Memory](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/)
@@ -18,6 +20,14 @@ That constraint shaped the narration. Every interactive element has a short spok
 The narration is pre-generated, not synthesised in the visitor's browser. Each clip is a recorded MP3, muxed into its video as Opus, and played through a CDN hosted gallery that needs no build step.
 
 The trade is deliberate. Visitors get the same voice on every device, including older phones with poor browser speech support, and the page sends no text to any service. The cost is that changing the wording means regenerating the audio, so the narration script lives in the repository beside the page it describes.
+
+## Listen: the nine screenshot voice-overs
+
+The nine still-image explainers are reproduced below, each with its recorded clip and its transcript, so you can hear what the visitor heard without leaving this page. Press play on a stop, or play all nine in order. The clip lengths shown are measured from the audio files, and each transcript is the authored script text held in the source project's narration reference.
+
+<AfjTour />
+
+The 23 interaction videos are not copied here. They play in [AFJ Cardiff's own gallery](https://andiekobbietks.github.io/AFJCardiff-Movement-as-Memory/docs/gallery.html), which is where the defect described next was found.
 
 ## The defect the project found and fixed
 

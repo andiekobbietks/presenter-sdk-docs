@@ -1,0 +1,345 @@
+---
+// AFJ Cardiff screenshot voice-over tour.
+// Nine still-image explainers, each with its own recorded clip and a printed
+// transcript. Data comes from the source project's narration reference, which
+// holds the authored script text for every clip.
+const base = import.meta.env.BASE_URL;
+
+const stops = [
+  {
+    slug: 'home',
+    title: 'Home page',
+    seconds: '17.47 seconds',
+    proves: 'Home-page structure',
+    transcript:
+      'This is the home page. It has eight sections: hero, about, in numbers, programme pillars, three-act programme, evening highlights, poster wall, and tickets. The hero canvas cycles through three glyphs. The countdown shows time until doors open.',
+  },
+  {
+    slug: 'tickets',
+    title: 'Tickets',
+    seconds: '15.98 seconds',
+    proves: 'Ticket tiers and FAQ',
+    transcript:
+      'This is the tickets page. Early Bird fifteen pounds and General Admission twenty pounds. Steppers adjust quantity up to four. The capacity grid fills as places are reserved. The FAQ accordion answers common questions.',
+  },
+  {
+    slug: 'schedule',
+    title: 'Schedule',
+    seconds: '12.46 seconds',
+    proves: 'Schedule overview',
+    transcript:
+      'This is the schedule page. It shows the full programme across three acts. You can filter by day and track, toggle sessions into your agenda, and switch between timeline and table views.',
+  },
+  {
+    slug: 'talks',
+    title: 'Programme',
+    seconds: '10.25 seconds',
+    proves: 'Programme table',
+    transcript:
+      'This is the programme page. A searchable, sortable table of all eight sessions. Expand any row for the full abstract and an add to agenda button.',
+  },
+  {
+    slug: 'speakers',
+    title: 'Collective',
+    seconds: '14.18 seconds',
+    proves: 'Collective page and cards',
+    transcript:
+      'This is the collective page. Five speaker cards represent AFJ Cardiff, the documentary, panel talk, live performances, and fashion and hospitality. Hover a card to invert its portrait palette.',
+  },
+  {
+    slug: 'speaker-detail',
+    title: 'Speaker detail',
+    seconds: '10.30 seconds',
+    proves: 'Speaker detail fields',
+    transcript:
+      'This is a speaker detail page. It shows the full bio, role, organisation, city, and track for a selected speaker, with their portrait canvas.',
+  },
+  {
+    slug: 'venue',
+    title: 'Venue',
+    seconds: '11.16 seconds',
+    proves: 'Venue and access information',
+    transcript:
+      'This is the venue page. An interactive floor plan of Dance House at Wales Millennium Centre. Hover or click a space to inspect seating, level and access features.',
+  },
+  {
+    slug: 'qr-scanner',
+    title: 'QR ticket scanner',
+    seconds: '18.12 seconds',
+    proves: 'Scanner overview and sample code',
+    transcript:
+      'This is the QR ticket scanner dialog. It has camera, upload and manual tabs. Enter a code like AFJ-EB-2026-001 to verify. The result box shows valid, already checked in, or invalid with tier, holder and source.',
+  },
+  {
+    slug: 'badge',
+    title: 'Badge maker',
+    seconds: '9.38 seconds',
+    proves: 'Badge maker overview',
+    transcript:
+      'This is the badge maker. Draw a sixteen by sixteen movement emblem in the poster palette, add your name, and download as an SVG keepsake.',
+  },
+];
+
+const first = stops[0];
+const media = (slug: string, ext: string) =>
+  `${base}case-study/afj/${slug}.${ext}`;
+---
+
+<section class="afj-tour" aria-label="AFJ Cardiff screenshot voice-overs">
+  <div class="afj-tour__bar">
+    <button type="button" class="afj-tour__nav" data-afj-prev aria-label="Previous stop">
+      &#8592; Previous
+    </button>
+    <p class="afj-tour__counter" data-afj-counter aria-live="polite">
+      Stop 1 of {stops.length}
+    </p>
+    <button type="button" class="afj-tour__nav" data-afj-next aria-label="Next stop">
+      Next &#8594;
+    </button>
+  </div>
+
+  <figure class="afj-tour__figure">
+    <img
+      data-afj-image
+      src={media(first.slug, 'webp')}
+      width="1440"
+      height="900"
+      loading="lazy"
+      decoding="async"
+      alt={`AFJ Cardiff ${first.title.toLowerCase()} screen`}
+    />
+    <figcaption>
+      <strong data-afj-title>{first.title}</strong>
+      <span data-afj-meta>
+        {' '}&middot; {first.proves} &middot; {first.seconds}
+      </span>
+    </figcaption>
+  </figure>
+
+  <div class="afj-tour__controls">
+    <button type="button" class="afj-tour__play" data-afj-play>
+      &#9654; Play narration
+    </button>
+    <button type="button" class="afj-tour__playall" data-afj-playall>
+      Play all nine in order
+    </button>
+  </div>
+
+  <audio data-afj-audio src={media(first.slug, 'mp3')} preload="metadata" controls>
+    Your browser does not support audio playback. The transcript below carries
+    the same text.
+  </audio>
+
+  <blockquote class="afj-tour__transcript">
+    <p data-afj-transcript>{first.transcript}</p>
+    <footer>Transcript of the clip above, from the source project's narration script.</footer>
+  </blockquote>
+
+  <ol class="afj-tour__index">
+    {
+      stops.map((stop, i) => (
+        <li>
+          <button
+            type="button"
+            data-afj-jump={i}
+            aria-current={i === 0 ? 'true' : undefined}
+          >
+            {stop.title}
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+
+  <script
+    type="application/json"
+    data-afj-data
+    set:html={JSON.stringify({ base, stops })}
+  />
+</section>
+
+<style>
+  .afj-tour {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    background: var(--sl-color-bg);
+  }
+  .afj-tour__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .afj-tour__counter {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--sl-color-text-accent);
+  }
+  .afj-tour__nav,
+  .afj-tour__play,
+  .afj-tour__playall,
+  .afj-tour__index button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-panel);
+    color: var(--sl-color-text);
+    padding: 0.4rem 0.8rem;
+  }
+  .afj-tour__nav:hover,
+  .afj-tour__play:hover,
+  .afj-tour__playall:hover,
+  .afj-tour__index button:hover {
+    border-color: var(--sl-color-text-accent);
+  }
+  .afj-tour__figure {
+    margin: 0;
+  }
+  .afj-tour__figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+  }
+  .afj-tour__figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--sl-color-text-accent);
+  }
+  .afj-tour__controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1rem 0 0.5rem;
+  }
+  .afj-tour__play {
+    font-weight: 600;
+  }
+  .afj-tour audio {
+    width: 100%;
+  }
+  .afj-tour__transcript {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--sl-color-text-accent);
+    background: var(--sl-color-bg-panel);
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+  .afj-tour__transcript p {
+    margin: 0;
+  }
+  .afj-tour__transcript footer {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--sl-color-text-accent);
+  }
+  .afj-tour__index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .afj-tour__index button[aria-current='true'] {
+    border-color: var(--sl-color-text-accent);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  const root = document.querySelector('.afj-tour');
+  const dataEl = root?.querySelector('[data-afj-data]');
+
+  if (root && dataEl) {
+    const { base, stops } = JSON.parse(dataEl.textContent || '{}');
+    const media = (slug: string, ext: string) => `${base}case-study/afj/${slug}.${ext}`;
+
+    const img = root.querySelector<HTMLImageElement>('[data-afj-image]');
+    const title = root.querySelector<HTMLElement>('[data-afj-title]');
+    const meta = root.querySelector<HTMLElement>('[data-afj-meta]');
+    const counter = root.querySelector<HTMLElement>('[data-afj-counter]');
+    const transcript = root.querySelector<HTMLElement>('[data-afj-transcript]');
+    const audio = root.querySelector<HTMLAudioElement>('[data-afj-audio]');
+    const playBtn = root.querySelector<HTMLButtonElement>('[data-afj-play]');
+    const playAllBtn = root.querySelector<HTMLButtonElement>('[data-afj-playall]');
+    const jumpBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-afj-jump]')];
+
+    let current = 0;
+    let playingAll = false;
+
+    const label = () => {
+      if (!playBtn) return;
+      playBtn.innerHTML =
+        audio && !audio.paused ? '&#10073;&#10073; Pause narration' : '&#9654; Play narration';
+    };
+
+    function show(index: number, autoplay = false) {
+      current = (index + stops.length) % stops.length;
+      const stop = stops[current];
+      if (img) {
+        img.src = media(stop.slug, 'webp');
+        img.alt = `AFJ Cardiff ${stop.title.toLowerCase()} screen`;
+      }
+      if (title) title.textContent = stop.title;
+      if (meta) meta.textContent = ` \u00B7 ${stop.proves} \u00B7 ${stop.seconds}`;
+      if (counter) counter.textContent = `Stop ${current + 1} of ${stops.length}`;
+      if (transcript) transcript.textContent = stop.transcript;
+      jumpBtns.forEach((btn, i) => {
+        if (i === current) btn.setAttribute('aria-current', 'true');
+        else btn.removeAttribute('aria-current');
+      });
+      if (audio) {
+        audio.src = media(stop.slug, 'mp3');
+        audio.load();
+        if (autoplay) audio.play().catch(() => {});
+      }
+      label();
+    }
+
+    root.querySelector('[data-afj-prev]')?.addEventListener('click', () => {
+      playingAll = false;
+      show(current - 1);
+    });
+    root.querySelector('[data-afj-next]')?.addEventListener('click', () => {
+      playingAll = false;
+      show(current + 1);
+    });
+    jumpBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        playingAll = false;
+        show(Number(btn.getAttribute('data-afj-jump')));
+      }),
+    );
+    playBtn?.addEventListener('click', () => {
+      if (!audio) return;
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    });
+    playAllBtn?.addEventListener('click', () => {
+      playingAll = true;
+      show(current, true);
+    });
+    root.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.key === 'ArrowRight') show(current + 1);
+      if (event.key === 'ArrowLeft') show(current - 1);
+    });
+    audio?.addEventListener('ended', () => {
+      label();
+      if (playingAll) {
+        if (current + 1 >= stops.length) {
+          playingAll = false;
+        } else {
+          show(current + 1, true);
+        }
+      }
+    });
+    audio?.addEventListener('play', label);
+    audio?.addEventListener('pause', label);
+  }
+</script>

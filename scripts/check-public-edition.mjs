@@ -15,6 +15,12 @@ import { join } from 'node:path';
 const ROOT = process.cwd();
 const TARGETS = ['src', 'public', 'README.md', 'playwright.config.mjs'];
 const SKIP = new Set(['node_modules', 'dist', '.astro', '.git']);
+// Binary media is not prose: random bytes in an image or audio file can
+// spell a banned word by accident. Scan text formats only.
+const BINARY = new Set([
+  '.png', '.jpg', '.jpeg', '.gif', '.webp', '.avif', '.ico',
+  '.mp3', '.mp4', '.webm', '.ogg', '.wav', '.woff', '.woff2', '.ttf', '.pdf',
+]);
 const WAIVER = 'public-edition-allow';
 
 const RULES = [
@@ -92,6 +98,8 @@ const files = TARGETS.flatMap((t) => walk(join(ROOT, t), []));
 const findings = [];
 
 for (const file of files) {
+  const dot = file.lastIndexOf('.');
+  if (dot > 0 && BINARY.has(file.slice(dot).toLowerCase())) continue;
   let text;
   try {
     text = readFileSync(file, 'utf8');
