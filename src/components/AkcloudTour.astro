@@ -1,0 +1,313 @@
+---
+// AKCloud Design Editor onboarding walkthrough tour.
+// Nine screens, each as a narrated WebM recording (still screen capture with
+// the spoken explanation muxed in) plus its transcript.
+const base = import.meta.env.BASE_URL;
+
+const stops = [
+  {
+    slug: '01-sign-in-and-demo',
+    title: 'Sign-in and demo',
+    seconds: '19.44 seconds',
+    transcript:
+      'Screen one: sign in, or try the demo first. You can explore the demo artwork without creating an account, so you can see the whole workspace before you commit to anything. Signing in keeps your own document tied to you. Either way, you land in the same editor, with the same canvas and the same tools waiting.',
+  },
+  {
+    slug: '02-onboarding-walkthrough',
+    title: 'Onboarding walkthrough',
+    seconds: '31.42 seconds',
+    transcript:
+      'Screen two: the onboarding walkthrough. New here? Start with the quick tour, four short steps, or open the full explainer for nine steps that go deeper into why AI images need preparation. The first full step asks what an AI image actually is: a flat grid of coloured squares, fine on a screen, but it breaks apart when printed large. AKCloud turns that flat file into vector shapes that scale to any size and split into editable layers. You can skip at any point and come back later.',
+  },
+  {
+    slug: '03-editor-workspace',
+    title: 'Editor workspace',
+    seconds: '25.15 seconds',
+    transcript:
+      'Screen three: the editor workspace. Your artwork sits in the centre on the canvas. The top bar shows whether you are connected, whether your work is saved locally, and gives you undo, redo, help and export. Panels on the sides hold the tools for this stage of the job: import, layers, and settings. Everything you do here stays in this browser workspace until you export it.',
+  },
+  {
+    slug: '04-image-import-and-source-attribution',
+    title: 'Image import and source attribution',
+    seconds: '22.44 seconds',
+    transcript:
+      'Screen four: import your image, and record where it came from. Bring artwork from any AI tool, or upload your own photo. AKCloud works with all of them, because the file it receives is always a flat raster image, whatever made it. The source is recorded with the design from the start, so the provenance trail begins here, before any editing happens.',
+  },
+  {
+    slug: '05-image-ready-for-vectorisation',
+    title: 'Image ready for vectorisation',
+    seconds: '30.10 seconds',
+    transcript:
+      'Screen five: your image is ready for vectorisation. The picture is placed in the workspace, sized and centred, ready to trace. Vectorising means redrawing the flat pixels as mathematical shapes: paths that can scale without losing quality. AKCloud offers two tracing styles. Multi-colour tracing follows the colour regions in your image. Mask-based tracing separates subject from background first. Pick the style that matches your picture.',
+  },
+  {
+    slug: '06-vector-trace-complete',
+    title: 'Vector trace complete',
+    seconds: '26.57 seconds',
+    transcript:
+      'Screen six: the trace is complete. Tracing runs entirely in your browser, and the flat image has been redrawn as vector paths. Notice what changed: this is no longer one flat picture. It is a set of shapes, grouped by colour, that you can select, move and edit one by one. The pixels are gone. From here on, the artwork scales cleanly to any size, from a business card to a shop sign.',
+  },
+  {
+    slug: '07-vector-layers',
+    title: 'Vector layers',
+    seconds: '28.42 seconds',
+    transcript:
+      'Screen seven: edit the vector layers. Tracing splits your design into separate layers, background, subject, text, or one layer per colour. Rename layers, reorder them, change their colours, hide or delete them, and the design updates instantly. Select any path to see its anchors, and move endpoints to reshape the artwork. Undo and redo keep a bounded history, and your document is saved in browser storage as you work.',
+  },
+  {
+    slug: '08-export-options',
+    title: 'Export options',
+    seconds: '34.68 seconds',
+    transcript:
+      'Screen eight: export. Choose your output size and scale, one times up to four times. SVG keeps the vector paths, so it stays editable and scales forever. PNG and WebP support transparent backgrounds. JPG is always white behind the design. PDF is the sharing and print friendly option. You can also download the provenance manifest, a structured record of the source and the edits this app recorded. That score records edits made here; it is preparation help, not legal advice.',
+  },
+  {
+    slug: '09-settings-and-compute-providers',
+    title: 'Settings and compute providers',
+    seconds: '30.12 seconds',
+    transcript:
+      'Screen nine: settings and compute providers. Connect your own backend project here if you want sign-in and document sync across devices; the keys you paste stay in your browser. Below that sit account and brand settings, then compute providers, one per pipeline stage: grounding, masking, tracing, layering, generation and model training. Nothing needs configuring until you are ready. AKCloud tells you exactly which stage is missing when you try to process a design.',
+  },
+];
+
+const first = stops[0];
+const media = (slug: string, ext: string) =>
+  `${base}akcloud-walkthrough/${slug}.${ext}`;
+---
+
+<section class="ak-tour" aria-label="AKCloud onboarding walkthrough recordings">
+  <div class="ak-tour__bar">
+    <button type="button" class="ak-tour__nav" data-ak-prev aria-label="Previous screen">
+      &#8592; Previous
+    </button>
+    <p class="ak-tour__counter" data-ak-counter aria-live="polite">
+      Screen 1 of {stops.length}
+    </p>
+    <button type="button" class="ak-tour__nav" data-ak-next aria-label="Next screen">
+      Next &#8594;
+    </button>
+  </div>
+
+  <figure class="ak-tour__figure">
+    <video
+      data-ak-video
+      src={media(first.slug, 'webm')}
+      poster={media(first.slug, 'webp')}
+      controls
+      playsinline
+      preload="metadata"
+    >
+      Your browser does not support video. The transcript below carries the
+      same narration.
+    </video>
+    <figcaption>
+      <strong data-ak-title>{first.title}</strong>
+      <span data-ak-meta></span>
+    </figcaption>
+  </figure>
+
+  <div class="ak-tour__controls">
+    <button type="button" class="ak-tour__playall" data-ak-playall>
+      Play all nine in order
+    </button>
+    <a class="ak-tour__dl" data-ak-audio-link href={media(first.slug, 'mp3')} download>
+      Download narration audio (MP3)
+    </a>
+  </div>
+
+  <blockquote class="ak-tour__transcript">
+    <p data-ak-transcript>{first.transcript}</p>
+    <footer>Transcript of the recording above.</footer>
+  </blockquote>
+
+  <ol class="ak-tour__index">
+    {
+      stops.map((stop, i) => (
+        <li>
+          <button
+            type="button"
+            data-ak-jump={i}
+            aria-current={i === 0 ? 'true' : undefined}
+          >
+            {stop.title}
+          </button>
+        </li>
+      ))
+    }
+  </ol>
+
+  <script
+    type="application/json"
+    data-ak-data
+    set:html={JSON.stringify({ base, stops })}
+  />
+</section>
+
+<style>
+  .ak-tour {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.75rem;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    background: var(--sl-color-bg);
+  }
+  .ak-tour__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+  .ak-tour__counter {
+    margin: 0;
+    font-size: 0.875rem;
+    color: var(--sl-color-text-accent);
+  }
+  .ak-tour__nav,
+  .ak-tour__playall,
+  .ak-tour__index button {
+    font: inherit;
+    cursor: pointer;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.5rem;
+    background: var(--sl-color-bg-panel);
+    color: var(--sl-color-text);
+    padding: 0.4rem 0.8rem;
+  }
+  .ak-tour__nav:hover,
+  .ak-tour__playall:hover,
+  .ak-tour__index button:hover {
+    border-color: var(--sl-color-text-accent);
+  }
+  .ak-tour__figure {
+    margin: 0;
+  }
+  .ak-tour__figure video {
+    display: block;
+    width: 100%;
+    max-height: 560px;
+    object-fit: contain;
+    background: var(--sl-color-bg-panel);
+    border-radius: 0.5rem;
+    border: 1px solid var(--sl-color-hairline);
+  }
+  .ak-tour__figure figcaption {
+    margin-top: 0.5rem;
+    font-size: 0.9rem;
+    color: var(--sl-color-text-accent);
+  }
+  .ak-tour__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 1rem 0;
+  }
+  .ak-tour__playall {
+    font-weight: 600;
+  }
+  .ak-tour__dl {
+    font-size: 0.9rem;
+  }
+  .ak-tour__transcript {
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-left: 3px solid var(--sl-color-text-accent);
+    background: var(--sl-color-bg-panel);
+    border-radius: 0 0.5rem 0.5rem 0;
+  }
+  .ak-tour__transcript p {
+    margin: 0;
+  }
+  .ak-tour__transcript footer {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--sl-color-text-accent);
+  }
+  .ak-tour__index {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .ak-tour__index button[aria-current='true'] {
+    border-color: var(--sl-color-text-accent);
+    font-weight: 600;
+  }
+</style>
+
+<script>
+  const root = document.querySelector('.ak-tour');
+  const dataEl = root?.querySelector('[data-ak-data]');
+
+  if (root && dataEl) {
+    const { base, stops } = JSON.parse(dataEl.textContent || '{}');
+    const media = (slug: string, ext: string) =>
+      `${base}akcloud-walkthrough/${slug}.${ext}`;
+
+    const video = root.querySelector<HTMLVideoElement>('[data-ak-video]');
+    const title = root.querySelector<HTMLElement>('[data-ak-title]');
+    const meta = root.querySelector<HTMLElement>('[data-ak-meta]');
+    const counter = root.querySelector<HTMLElement>('[data-ak-counter]');
+    const transcript = root.querySelector<HTMLElement>('[data-ak-transcript]');
+    const audioLink = root.querySelector<HTMLAnchorElement>('[data-ak-audio-link]');
+    const jumpBtns = [...root.querySelectorAll<HTMLButtonElement>('[data-ak-jump]')];
+
+    let current = 0;
+    let playingAll = false;
+
+    function show(index: number, autoplay = false) {
+      current = (index + stops.length) % stops.length;
+      const stop = stops[current];
+      if (title) title.textContent = stop.title;
+      if (meta) meta.textContent = stop.seconds ? ` \u00B7 ${stop.seconds}` : '';
+      if (counter) counter.textContent = `Screen ${current + 1} of ${stops.length}`;
+      if (transcript) transcript.textContent = stop.transcript;
+      if (audioLink) audioLink.href = media(stop.slug, 'mp3');
+      jumpBtns.forEach((btn, i) => {
+        if (i === current) btn.setAttribute('aria-current', 'true');
+        else btn.removeAttribute('aria-current');
+      });
+      if (video) {
+        video.poster = media(stop.slug, 'webp');
+        video.src = media(stop.slug, 'webm');
+        video.load();
+        if (autoplay) video.play().catch(() => {});
+      }
+    }
+
+    root.querySelector('[data-ak-prev]')?.addEventListener('click', () => {
+      playingAll = false;
+      show(current - 1);
+    });
+    root.querySelector('[data-ak-next]')?.addEventListener('click', () => {
+      playingAll = false;
+      show(current + 1);
+    });
+    jumpBtns.forEach((btn) =>
+      btn.addEventListener('click', () => {
+        playingAll = false;
+        show(Number(btn.getAttribute('data-ak-jump')));
+      }),
+    );
+    root.querySelector('[data-ak-playall]')?.addEventListener('click', () => {
+      playingAll = true;
+      show(current, true);
+    });
+    root.addEventListener('keydown', (event: KeyboardEvent) => {
+      if (event.key === 'ArrowRight') show(current + 1);
+      if (event.key === 'ArrowLeft') show(current - 1);
+    });
+    video?.addEventListener('ended', () => {
+      if (playingAll) {
+        if (current + 1 >= stops.length) {
+          playingAll = false;
+        } else {
+          show(current + 1, true);
+        }
+      }
+    });
+  }
+</script>
