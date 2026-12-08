@@ -1,16 +1,27 @@
 ---
 title: Errors, limits and retries
-description: Reliability behaviour and known gaps.
+description: Reliability behaviour and integration requirements.
 ---
 
-The relay source currently includes an in-memory token-bucket rate limiter, an in-memory idempotency cache, request IDs and Problem Details-shaped error objects.
+Presenter distinguishes three failure classes because each needs a different
+client response:
 
-These mechanisms are process-local. They do not provide globally consistent limits or idempotency across multiple server instances, and they are not durable across restarts.
+| Class | Meaning | Client action |
+|---|---|---|
+| Invalid request | The request cannot succeed as sent | Fix the request, do not retry |
+| Transient failure | Capacity or upstream error | Retry with backoff, honour `Retry-After` |
+| Quota exhausted | The configured allowance is spent | Stop, surface the limit, do not loop |
 
-Before production:
+Responses carry a stable error object and, where relevant, a `Retry-After`
+hint. Limits are enforced per deployment; this edition does not publish
+specific thresholds, backoff sequences or storage choices.
+
+## Before production
+
 - Use a shared, bounded rate-limit store or platform-native controls.
-- Scope idempotency by authenticated principal and operation; bind keys to request payload hashes.
-- Bound cache size and expiry; prevent unbounded memory growth.
-- Do not trust arbitrary `X-Forwarded-For` values unless the trusted proxy chain is configured.
+- Scope idempotency by authenticated principal and operation, and bind keys to a
+  request payload hash.
+- Bound cache size and expiry so memory cannot grow without limit.
+- Trust forwarding headers only from a configured proxy chain.
 - Return stable error schemas and accurate `Retry-After` headers.
 - Add request size, timeout and concurrency limits.

@@ -3,13 +3,17 @@ title: Decision records
 description: Architectural decisions governing Presenter.
 ---
 
-The repository's ADRs are the decision record. Start with:
+The project keeps short architecture decision records so that later changes
+have a stated reason to argue with. The public edition summarises the decisions
+that shape the product surface:
 
 - ADR-003: provider fallback chain.
-- ADR-004: Hono relay.
+- ADR-004: HTTP relay boundary.
 - ADR-006: OpenAPI as the cross-platform contract.
-- ADR-008: MIT licensing decision.
-- ADR-014: native providers.
-- ADR-017: voice catalogue.
+- ADR-014: native providers ahead of proxies.
+- ADR-017: bundled voice catalogue.
 
-**Outstanding reconciliation:** ADR-008 says MIT, while the current package metadata says BSL-1.1 and the OpenAPI metadata says MIT. Resolve the intended licensing decision with a reviewed change to the actual LICENSE file, package metadata, spec and ADR together. This documentation does not silently choose a licence.
+## Licensing
+
+Presenter is offered under a commercial licence. Terms travel with the package
+and are provided on request; they are not published on this site.

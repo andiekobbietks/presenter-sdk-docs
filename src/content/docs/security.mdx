@@ -3,14 +3,25 @@ title: Security
 description: Security model and deployment checklist.
 ---
 
-The relay source currently uses wildcard CORS, process-local rate limiting and idempotency maps, and its OpenAPI description mentions bearer authentication. The inspected route middleware does not yet enforce that bearer token. Do not expose this relay publicly until that mismatch is resolved.
+Presenter is designed to run inside a product you control, behind an identity
+provider you already trust. The public edition describes the intended model; it
+does not publish the current state of any specific deployment.
 
-Production requirements:
+## Deployment checklist
+
 - Enforce authentication on protected routes.
 - Restrict CORS to approved origins.
-- Use a trusted client identity from the hosting platform, not caller-controlled forwarding headers.
-- Move secrets to the hosting provider's secret store.
+- Derive client identity from the hosting platform, not from caller-controlled
+  forwarding headers.
+- Keep secrets in the hosting platform's secret store, never in source or build
+  output.
 - Apply bounded request bodies, timeouts and concurrency.
-- Redact credentials and sensitive text from logs.
-- Test rate limits and idempotency across multiple instances.
-- Publish a vulnerability disclosure contact and supported-version policy.
+- Redact credentials and user text from logs.
+- Test rate limits and idempotency across more than one instance.
+- Publish a vulnerability disclosure contact and a supported-version policy.
+
+## Data handling
+
+Text sent to a remote provider leaves your application. Decide per deployment
+whether that is acceptable, disclose it to your users, and prefer the
+browser-native path where the text must not leave the device.

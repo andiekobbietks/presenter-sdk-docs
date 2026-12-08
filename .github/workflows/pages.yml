@@ -32,6 +32,8 @@ jobs:
         run: npm install
       - name: Validate Starlight content and configuration
         run: npm run check
+      - name: Guard the public edition against leaked detail
+        run: npm run check:public
       - name: Build Starlight documentation
         run: npm run build
       - name: Install browser test tooling

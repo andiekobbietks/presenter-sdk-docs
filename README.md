@@ -20,6 +20,18 @@ guarantee, provider certification, or evidence that a language or accent is
 supported. African language fixtures remain explicitly unreviewed until
 native or fluent speakers complete the documented evaluation protocol.
 
+## Public edition
+
+This is a courtesy page for people assessing the product. It explains how the
+SDK behaves and what an integration looks like. It deliberately omits provider
+names, quota arrangements, internal source layout and client-specific examples.
+
+Because content is re-synced from the private source, a sync can restore those
+details. `npm run check:public` fails the build if it finds a provider name, a
+quota figure, a private package name, an internal path, client detail or a
+network address in `src/`, `public/` or this file. The Pages workflow runs the
+same check before every build.
+
 ## Local development
 
 ```bash
@@ -31,6 +43,7 @@ npm run dev
 
 ```bash
 npm run check
+npm run check:public
 npm run build
 npx playwright install chromium
 npx playwright test --config=playwright.config.mjs

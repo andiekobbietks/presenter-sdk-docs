@@ -3,25 +3,29 @@ info:
   title: Presenter TTS SDK: Relay API
   description: |
     OpenAPI specification for the Presenter TTS SDK relay endpoints.
-    This is the single source of truth for both web (TypeScript) and Android (Kotlin)
-    platforms. Generate client SDKs from this spec.
+    The contract is shared by the TypeScript and Kotlin clients. Generate client
+    SDKs from this spec.
 
-    The relay exposes neural TTS, Gemini proxy TTS and batch synthesis routes. Public edition: provider-identifying names in this copy are generalised. Browser Web Speech is a client-side capability and is not a relay endpoint.
+    The relay exposes neural TTS, proxied TTS and batch synthesis routes. Public
+    edition: provider names and internal limits are generalised. Browser Web
+    Speech is a client-side capability and is not a relay endpoint.
 
     ## Authentication
-    The current relay source does not enforce bearer authentication. Treat it as an unauthenticated development service and do not expose it to untrusted networks until the authentication hardening work is complete.
+    Production deployments are expected to enforce bearer authentication on
+    protected routes. This contract does not describe a hosted service. Confirm
+    the security posture of any relay you deploy before sending real traffic.
 
     ## Quota management
-    Gemini TTS uses a free-tier load balancer with 5 API keys, key rotation,
-    adaptive cooldown, and model fallback. No cloud billing required.
+    Quota and rate limiting are deployment configuration. Exact thresholds,
+    provider arrangements and key handling are not published in this edition.
 
     ## Rate limiting
-    Client-side rate limiting: 10 RPM default (configurable).
-    Server-side: exponential backoff (400ms → 800ms → 1.6s → 3.2s → 6.4s).
+    Clients should apply bounded concurrency and honour `Retry-After` on
+    throttled or transient responses.
   version: 1.0.0
   license:
-    name: MIT
-    url: https://opensource.org/licenses/MIT
+    name: Proprietary
+    url: https://github.com/andiekobbietks/presenter-sdk-docs
   contact:
     name: Presenter SDK
     url: https://github.com/andiekobbietks/presenter-sdk-docs
@@ -42,15 +46,15 @@ paths:
               schema:
                 $ref: '#/components/schemas/HealthResponse'
         '503':
-          description: Relay is degraded (no available keys)
+          description: Relay is degraded (no available provider capacity)
 
   /api/v1/tts/neural:
     post:
       summary: Neural TTS synthesis
       description: |
         Synthesizes speech using a neural TTS provider reached through the relay.
-        Returns MP3 audio binary. Free, 400+ voices, 100+ languages.
-        No API key required.
+        Returns MP3 audio binary. Voice coverage, access and quota depend on the
+        deployment and licence you configure.
       operationId: synthesizeNeuralTTS
       requestBody:
         required: true
@@ -92,29 +96,29 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /api/v1/tts/gemini:
+  /api/v1/tts/proxy:
     post:
-      summary: Gemini AI TTS proxy
+      summary: Proxied TTS synthesis
       description: |
-        Proxies TTS requests to the Gemini load balancer.
-        Uses free-tier models only (gemini-3.8-flash, gemini-3.5-flash-lite, etc.).
-        5 API keys with rotation, retry, and cooldown.
-      operationId: synthesizeGeminiTTS
+        Routes synthesis through a configured upstream provider and returns a
+        structured result. Provider choice, model and quota are deployment
+        configuration and are not published in this edition.
+      operationId: synthesizeProxyTTS
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/GeminiTTSRequest'
+              $ref: '#/components/schemas/ProxyTTSRequest'
       responses:
         '200':
-          description: Gemini TTS result
+          description: Proxied TTS result
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/GeminiTTSResponse'
+                $ref: '#/components/schemas/ProxyTTSResponse'
         '502':
-          description: Gemini proxy failed
+          description: Upstream provider failed
           content:
             application/json:
               schema:
@@ -158,10 +162,10 @@ components:
         providers:
           type: array
           items: { type: string }
-          example: [neural-tts-native, gemini-proxy]
+          example: [neural-tts-native, proxy-tts]
         runtime:
           type: string
-          enum: [cloudflare-workers, node]
+          enum: [hosted, node]
 
     NeuralTTSRequest:
       type: object
@@ -170,7 +174,7 @@ components:
         text:
           type: string
           description: Text to synthesize
-          example: "Welcome to AFJ Cardiff"
+          example: "Welcome to the product tour"
         voiceId:
           type: string
           default: en-GB-SoniaNeural
@@ -194,31 +198,31 @@ components:
           default: false
           description: Enable streaming playback
 
-    GeminiTTSRequest:
+    ProxyTTSRequest:
       type: object
       required: [text]
       properties:
         text:
           type: string
-          example: "Welcome to AFJ Cardiff"
+          example: "Welcome to the product tour"
         voiceName:
           type: string
-          default: Kore
-          description: Gemini voice name
+          example: voice-a
+          description: Provider voice name
 
-    GeminiTTSResponse:
+    ProxyTTSResponse:
       type: object
       properties:
         provider:
           type: string
-          example: gemini
+          example: proxy
         voiceName:
           type: string
         text:
           type: string
         result:
           type: object
-          description: Raw Gemini API response
+          description: Raw upstream provider response
 
     BatchTTSRequest:
       type: object
@@ -265,7 +269,7 @@ components:
         detail:
           type: string
 
-    # ─── SDK Types (for code generation) ─────────────────────────────
+    # SDK Types (for code generation)
 
     PresenterVoice:
       type: object
@@ -285,7 +289,7 @@ components:
           example: en-GB
         provider:
           type: string
-          enum: [neural, gemini, webspeech]
+          enum: [neural, proxy, webspeech]
         style:
           type: string
           example: warm
@@ -303,7 +307,7 @@ components:
           format: binary
         provider:
           type: string
-          enum: [neural, gemini, webspeech]
+          enum: [neural, proxy, webspeech]
         voiceId:
           type: string
         duration:
@@ -339,7 +343,7 @@ components:
       properties:
         id:
           type: string
-          enum: [dietitian, clinician, administrator, student, partner]
+          enum: [visitor, specialist, administrator]
         name:
           type: string
         roleTitle:
@@ -431,7 +435,7 @@ components:
               description: { type: string }
               route: { type: string }
               presenterTarget: { type: string }
-              category: { type: string, enum: [core, clinical, dietetics, ai, export] }
+              category: { type: string, enum: [core, domain, ai, export] }
               status: { type: string, enum: [working, unconfigured, prototype, planned] }
         personas:
           type: array
