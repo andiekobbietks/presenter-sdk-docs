@@ -49,6 +49,7 @@ and the Scalar spec URL in step with the repository name.
 
 ## Contract
 
-`openapi.yaml` at the repository root is the published copy of the API
-contract rendered on the API reference page. It is synced from the source
-repository; do not edit it here without syncing the source.
+`public/openapi.yaml` is the published copy of the API contract rendered
+on the API reference page (served at `/presenter-sdk-docs/openapi.yaml`).
+It is synced from the source repository root; do not edit it here without
+syncing the source.
