@@ -1,0 +1,496 @@
+openapi: 3.0.3
+info:
+  title: Presenter TTS SDK — Relay API
+  description: |
+    OpenAPI specification for the Presenter TTS SDK relay endpoints.
+    This is the single source of truth for both web (TypeScript) and Android (Kotlin)
+    platforms. Generate client SDKs from this spec.
+
+    The relay exposes Edge TTS, Gemini proxy TTS and batch synthesis routes. Browser Web Speech is a client-side capability and is not a relay endpoint.
+
+    ## Authentication
+    The current relay source does not enforce bearer authentication. Treat it as an unauthenticated development service and do not expose it to untrusted networks until the authentication hardening work is complete.
+
+    ## Quota management
+    Gemini TTS uses a free-tier load balancer with 5 API keys, key rotation,
+    adaptive cooldown, and model fallback. No cloud billing required.
+
+    ## Rate limiting
+    Client-side rate limiting: 10 RPM default (configurable).
+    Server-side: exponential backoff (400ms → 800ms → 1.6s → 3.2s → 6.4s).
+  version: 1.0.0
+  license:
+    name: MIT
+    url: https://opensource.org/licenses/MIT
+  contact:
+    name: Presenter SDK
+    url: https://github.com/andiekobbietks/productTsPresenterSdk
+
+security: []
+
+paths:
+  /health:
+    get:
+      summary: Health check
+      description: Returns relay status, available providers, and runtime info.
+      operationId: getHealth
+      responses:
+        '200':
+          description: Relay is healthy
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+        '503':
+          description: Relay is degraded (no available keys)
+
+  /api/v1/tts/edge:
+    post:
+      summary: Edge Neural TTS synthesis
+      description: |
+        Synthesizes speech using Microsoft Edge's neural TTS service.
+        Returns MP3 audio binary. Free, 400+ voices, 100+ languages.
+        No API key required.
+      operationId: synthesizeEdgeTTS
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EdgeTTSRequest'
+      responses:
+        '200':
+          description: Audio synthesized successfully
+          content:
+            audio/mp3:
+              schema:
+                type: string
+                format: binary
+          headers:
+            X-Provider:
+              schema: { type: string }
+              description: "edge-tts-native"
+            X-Duration:
+              schema: { type: number }
+              description: Estimated duration in seconds
+            X-Voice:
+              schema: { type: string }
+              description: Voice ID used
+            Cache-Control:
+              schema: { type: string }
+              description: "public, max-age=86400"
+        '400':
+          description: Invalid request (missing text)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Synthesis failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/tts/gemini:
+    post:
+      summary: Gemini AI TTS proxy
+      description: |
+        Proxies TTS requests to the Gemini load balancer.
+        Uses free-tier models only (gemini-3.8-flash, gemini-3.5-flash-lite, etc.).
+        5 API keys with rotation, retry, and cooldown.
+      operationId: synthesizeGeminiTTS
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeminiTTSRequest'
+      responses:
+        '200':
+          description: Gemini TTS result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeminiTTSResponse'
+        '502':
+          description: Gemini proxy failed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/tts/batch:
+    post:
+      summary: Batch TTS pre-generation (CI/CD)
+      description: |
+        Synthesizes multiple texts in batch. Used for CI/CD pre-generation
+        of audio files. Returns metadata (duration, size) for each item.
+      operationId: batchSynthesize
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchTTSRequest'
+      responses:
+        '200':
+          description: Batch results
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchTTSResponse'
+
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        status:
+          type: string
+          enum: [ok, degraded]
+        service:
+          type: string
+          example: presenter-tts-relay
+        version:
+          type: string
+          example: 1.0.0
+        providers:
+          type: array
+          items: { type: string }
+          example: [edge-tts-native, gemini-proxy]
+        runtime:
+          type: string
+          enum: [cloudflare-workers, node]
+
+    EdgeTTSRequest:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+          description: Text to synthesize
+          example: "Welcome to AFJ Cardiff"
+        voiceId:
+          type: string
+          default: en-GB-SoniaNeural
+          description: Edge voice short name
+          example: en-GB-SoniaNeural
+        outputFormat:
+          type: string
+          default: audio-24khz-48kbitrate-mono-mp3
+          description: Output audio format
+        pitch:
+          type: string
+          default: "+0Hz"
+        rate:
+          type: string
+          default: "+0%"
+        volume:
+          type: string
+          default: "+0%"
+        streaming:
+          type: boolean
+          default: false
+          description: Enable streaming playback
+
+    GeminiTTSRequest:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+          example: "Welcome to AFJ Cardiff"
+        voiceName:
+          type: string
+          default: Kore
+          description: Gemini voice name
+
+    GeminiTTSResponse:
+      type: object
+      properties:
+        provider:
+          type: string
+          example: gemini
+        voiceName:
+          type: string
+        text:
+          type: string
+        result:
+          type: object
+          description: Raw Gemini API response
+
+    BatchTTSRequest:
+      type: object
+      required: [items]
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            required: [key, text]
+            properties:
+              key:
+                type: string
+                description: Unique key for this item
+              text:
+                type: string
+              voiceId:
+                type: string
+                default: en-GB-SoniaNeural
+
+    BatchTTSResponse:
+      type: object
+      properties:
+        results:
+          type: array
+          items:
+            type: object
+            properties:
+              key: { type: string }
+              duration: { type: number }
+              size: { type: number }
+              status: { type: string, enum: [ok, error] }
+              detail: { type: string }
+        total:
+          type: integer
+        succeeded:
+          type: integer
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+        detail:
+          type: string
+
+    # ─── SDK Types (for code generation) ─────────────────────────────
+
+    PresenterVoice:
+      type: object
+      required: [id, name, gender, lang, provider]
+      properties:
+        id:
+          type: string
+          example: en-GB-SoniaNeural
+        name:
+          type: string
+          example: Sonia
+        gender:
+          type: string
+          enum: [male, female]
+        lang:
+          type: string
+          example: en-GB
+        provider:
+          type: string
+          enum: [edge, gemini, webspeech]
+        style:
+          type: string
+          example: warm
+
+    TTSResult:
+      type: object
+      properties:
+        audioUrl:
+          type: string
+          nullable: true
+          format: uri
+        audioBlob:
+          type: string
+          nullable: true
+          format: binary
+        provider:
+          type: string
+          enum: [edge, gemini, webspeech]
+        voiceId:
+          type: string
+        duration:
+          type: number
+          description: Duration in seconds
+        wordBoundaries:
+          type: array
+          items:
+            type: object
+            properties:
+              type: { type: string }
+              offset: { type: number }
+              duration: { type: number }
+              text: { type: string }
+        sentenceBoundaries:
+          type: array
+          items:
+            type: object
+            properties:
+              type: { type: string }
+              offset: { type: number }
+              duration: { type: number }
+              text: { type: string }
+        streaming:
+          type: boolean
+        mediaSourceUrl:
+          type: string
+          format: uri
+
+    Persona:
+      type: object
+      required: [id, name, roleTitle, description, objectives, responsibilities, relevantFeatures, recommendedJourney, greetingPrompt]
+      properties:
+        id:
+          type: string
+          enum: [dietitian, clinician, administrator, student, partner]
+        name:
+          type: string
+        roleTitle:
+          type: string
+        description:
+          type: string
+        objectives:
+          type: array
+          items: { type: string }
+        responsibilities:
+          type: array
+          items: { type: string }
+        relevantFeatures:
+          type: array
+          items: { type: string }
+        recommendedJourney:
+          type: array
+          items: { type: string }
+        suggestedQuestions:
+          type: array
+          items: { type: string }
+        greetingPrompt:
+          type: string
+        avatarIcon:
+          type: string
+
+    WalkthroughStep:
+      type: object
+      required: [stepId, title, description, narration, route, action, persona, estimatedDuration]
+      properties:
+        stepId:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        narration:
+          type: string
+        route:
+          type: string
+        target:
+          type: string
+          description: data-presenter target ID
+        action:
+          type: string
+          enum: [highlight, navigate, explain, wait_for_element, complete]
+        completionCondition:
+          type: string
+        persona:
+          type: string
+        estimatedDuration:
+          type: number
+          description: Duration in seconds
+
+    ProductManifest:
+      type: object
+      required: [productId, name, tagline, description, version, appUrl, defaultRoute, routes, features, personas, defaultWalkthroughs, knowledgeBase, supportedVoices]
+      properties:
+        productId:
+          type: string
+        name:
+          type: string
+        tagline:
+          type: string
+        description:
+          type: string
+        version:
+          type: string
+        appUrl:
+          type: string
+          format: uri
+        defaultRoute:
+          type: string
+        routes:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              path: { type: string }
+              label: { type: string }
+        features:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              name: { type: string }
+              description: { type: string }
+              route: { type: string }
+              presenterTarget: { type: string }
+              category: { type: string, enum: [core, clinical, dietetics, ai, export] }
+              status: { type: string, enum: [working, unconfigured, prototype, planned] }
+        personas:
+          type: array
+          items:
+            $ref: '#/components/schemas/Persona'
+        defaultWalkthroughs:
+          type: object
+          additionalProperties:
+            type: array
+            items:
+              $ref: '#/components/schemas/WalkthroughStep'
+        knowledgeBase:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              title: { type: string }
+              category: { type: string }
+              content: { type: string }
+              tags: { type: array, items: { type: string } }
+        supportedVoices:
+          type: array
+          items:
+            type: object
+            properties:
+              id: { type: string }
+              name: { type: string }
+              gender: { type: string, enum: [male, female] }
+              lang: { type: string }
+
+    QuotaStatus:
+      type: object
+      properties:
+        available:
+          type: boolean
+        reason:
+          type: string
+        usage:
+          type: object
+          properties:
+            callsThisMinute: { type: integer }
+            callsToday: { type: integer }
+            tokensThisMinute: { type: integer }
+            rpmLimit: { type: integer }
+            rpdLimit: { type: integer }
+            tpmLimit: { type: integer }
+            rpmPercent: { type: integer }
+            rpdPercent: { type: integer }
+
+    HealthStatus:
+      type: object
+      properties:
+        healthy:
+          type: boolean
+        latencyMs:
+          type: number
+        providers:
+          type: array
+          items: { type: string }
+        error:
+          type: string

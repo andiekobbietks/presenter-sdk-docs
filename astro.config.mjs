@@ -3,12 +3,12 @@ import starlight from '@astrojs/starlight';
 
 export default defineConfig({
   site: 'https://andiekobbietks.github.io',
-  base: '/productTsPresenterSdk',
+  base: '/presenter-sdk-docs',
   integrations: [starlight({
     title: 'Presenter SDK',
     description: 'Portable voice, narration and guided-experience infrastructure.',
     customCss: ['./src/styles/custom.css'],
-    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/andiekobbietks/productTsPresenterSdk' }],
+    social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/andiekobbietks/presenter-sdk-docs' }],
     sidebar: [
       { label: 'Start here', items: [
         { label: 'Overview', slug: 'index' },
