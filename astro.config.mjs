@@ -32,6 +32,7 @@ export default defineConfig({
       { label: 'Case study', items: [
         { label: 'AFJ Cardiff, Movement as Memory', slug: 'case-study-afj-cardiff' },
         { label: 'AKCloud Design Editor walkthrough', slug: 'akcloud-walkthrough' },
+        { label: 'Board audit briefing (audio)', slug: 'board-audit-briefing' },
       ]},
       { label: 'Engineering', items: [
         { label: 'Security', slug: 'security' },

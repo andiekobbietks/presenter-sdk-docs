@@ -1,0 +1,37 @@
+---
+title: "Board audit briefing: listen to what needs doing"
+description: The December 2026 board audit as audio, in three editions, with the exact recipe used to generate it.
+---
+
+import BoardBriefing from '../../components/BoardBriefing.astro';
+
+On 8 December 2026 both project boards were audited through the GitHub API: every open ticket checked for acceptance criteria, every status checked against its evidence. The boards were clean. This page is that audit spoken out loud, recorded with the Presenter SDK on the author's machine, in three editions:
+
+- **Standard**: the audit summary as first recorded.
+- **Teen**: the same content in plain language, with every term explained where it first appears. Nothing assumed.
+- **Teen (Italian)**: the plain-language edition in Italian.
+
+Press play on the full version, or step through the clips. Transcripts sit beside each edition.
+
+<BoardBriefing />
+
+## What the audit found, in one paragraph
+
+Presenter board: 62 items, 28 done, 8 in progress, 26 to do. Deep Research board: 50 items, 26 done, 3 in progress, 21 to do. Every open ticket on both boards carries acceptance criteria (31 of 31 and 23 of 23 after backfill). No status drift anywhere. What remains is three decisions (merge two ready pull requests, decide two stale drafts), one budget wait (the account Actions allowance, refilling 1 January 2027), and queued packets in order.
+
+## Make your own: the exact recipe
+
+The recordings were generated from text scripts with the Presenter CLI. Write one text file per clip, then run the wrapper script from the SDK repository:
+
+```bash
+node scripts/make-briefing-audio.mjs path/to/scripts --voice en-GB-SoniaNeural
+node scripts/make-briefing-audio.mjs path/to/scripts --voice it-IT-IsabellaNeural
+```
+
+The wrapper synthesizes each clip, retries once on provider timeout, splits at sentence boundaries if needed, concatenates a full version, and prints measured durations for verification. A single clip by hand is one command:
+
+```bash
+node dist/cli.js tts synthesize "Your words here." --voice en-GB-SoniaNeural --out out.mp3
+```
+
+Scripts live as plain text (or as fenced blocks inside a markdown briefing); the audio above was generated exactly that way and verified with ffprobe durations and full decode before publishing.

@@ -1,0 +1,124 @@
+---
+// Board audit briefing players: three editions of the same briefing
+// (standard, teen plain-language, teen Italian), full version plus clips.
+const base = import.meta.env.BASE_URL;
+
+const editions = [
+  {
+    id: 'adult',
+    title: 'Standard edition (English)',
+    note: 'The audit summary as first recorded, for readers who already know the board vocabulary.',
+    full: '00-full-briefing.mp3',
+    fullSeconds: '135.17 seconds',
+    transcript: 'transcripts.md',
+    clips: [
+      { file: '01-overview.mp3', label: 'Overview', seconds: '32.54s' },
+      { file: '02-your-decisions.mp3', label: 'Your decisions', seconds: '36.46s' },
+      { file: '03-budget-wait.mp3', label: 'Budget wait', seconds: '28.49s' },
+      { file: '04-queued-work.mp3', label: 'Queued work', seconds: '37.68s' },
+    ],
+  },
+  {
+    id: 'teen',
+    title: 'Teen edition (English, plain language)',
+    note: 'Same content, every term explained where it first appears. Nothing assumed.',
+    full: '00-full-briefing-teen.mp3',
+    fullSeconds: '158.76 seconds',
+    transcript: 'transcripts.md',
+    clips: [
+      { file: '01-what-a-board-is.mp3', label: 'What a board is', seconds: '28.37s' },
+      { file: '02-three-decisions.mp3', label: 'Three decisions', seconds: '38.74s' },
+      { file: '03-budget-wait.mp3', label: 'Budget wait', seconds: '33.46s' },
+      { file: '04-the-queue.mp3', label: 'The queue', seconds: '34.99s' },
+      { file: '05-wrap-up.mp3', label: 'Wrap up', seconds: '23.21s' },
+    ],
+  },
+  {
+    id: 'teen-it',
+    title: 'Teen edition (Italian)',
+    note: 'Edizione italiana in linguaggio semplice. Stessi contenuti, stessi termini spiegati.',
+    full: '00-briefing-completo-it.mp3',
+    fullSeconds: '190.94 seconds',
+    transcript: 'transcripts-it.md',
+    clips: [
+      { file: '01-che-cose-una-lavagna.mp3', label: 'Che cos è una lavagna', seconds: '34.82s' },
+      { file: '02-tre-scelte.mp3', label: 'Tre scelte', seconds: '45.43s' },
+      { file: '03-attesa-budget.mp3', label: 'Attesa budget', seconds: '37.49s' },
+      { file: '04-la-coda.mp3', label: 'La coda', seconds: '45.77s' },
+      { file: '05-riassunto.mp3', label: 'Riassunto', seconds: '27.43s' },
+    ],
+  },
+];
+
+const media = (edition: string, file: string) =>
+  `${base}briefings/${edition}/${file}`;
+---
+
+{
+  editions.map((edition) => (
+    <section class="bb-edition" aria-label={edition.title}>
+      <h3>{edition.title}</h3>
+      <p class="bb-note">{edition.note}</p>
+
+      <p class="bb-full-label">
+        Full briefing ({edition.fullSeconds}){' '}
+        <a href={media(edition.id, edition.transcript)}>Read the transcript</a>
+      </p>
+      <audio controls preload="none" src={media(edition.id, edition.full)} />
+
+      <ol class="bb-clips">
+        {edition.clips.map((clip) => (
+          <li>
+            <span class="bb-clipname">
+              {clip.label} ({clip.seconds})
+            </span>
+            <audio controls preload="none" src={media(edition.id, clip.file)} />
+            <a href={media(edition.id, clip.file)} download>
+              Download MP3
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))
+}
+
+<style>
+  .bb-edition {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.75rem;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+    background: var(--sl-color-bg);
+  }
+  .bb-edition h3 {
+    margin-top: 0.25rem;
+  }
+  .bb-note {
+    color: var(--sl-color-text-accent);
+    font-size: 0.95rem;
+  }
+  .bb-full-label {
+    font-weight: 600;
+    margin-bottom: 0.35rem;
+  }
+  .bb-edition audio {
+    width: 100%;
+  }
+  .bb-clips {
+    list-style: none;
+    margin: 1rem 0 0;
+    padding: 0;
+    display: grid;
+    gap: 0.9rem;
+  }
+  .bb-clipname {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  .bb-clips a {
+    font-size: 0.85rem;
+  }
+</style>
