@@ -1,11 +1,15 @@
 ---
 title: Voice catalogue
-description: Voice metadata included with Presenter.
+description: Voice options for Edge Neural TTS and Gemini TTS in Presenter SDK.
 ---
 
-The bundled voice catalogue is generated metadata, not a guarantee of provider availability or naturalness for every language.
+Presenter SDK can use more than one voice catalogue. The right catalogue depends on the provider you choose.
 
-The bundled catalogue lists 318 voices across 142 languages in this edition. Examples relevant to African languages and accents include:
+## Edge Neural TTS voices (bundled catalogue)
+
+The bundled Edge Neural TTS catalogue is generated metadata, not a guarantee of provider availability or naturalness for every language.
+
+This catalogue lists 318 voices across 142 languages in this edition. Examples relevant to African languages and accents include:
 
 | Locale | Example voice IDs | Notes |
 |---|---|---|
@@ -22,4 +26,56 @@ The bundled catalogue lists 318 voices across 142 languages in this edition. Exa
 | Kenyan English | `en-KE-AsiliaNeural`, `en-KE-ChilembaNeural` | Accent quality requires human evaluation |
 | Tanzanian English | `en-TZ-ElimuNeural`, `en-TZ-ImaniNeural` | Accent quality requires human evaluation |
 
-A voice being present in the bundled list does not prove that the underlying provider still accepts it. The catalogue must be refreshed and exercised in provider integration tests before making live availability claims.
+A voice being present in the bundled list does not prove that the underlying provider still accepts it. Refresh and exercise the catalogue in provider integration tests before making live availability claims.
+
+## Gemini TTS prebuilt voices
+
+When you use the Gemini TTS provider, you select a Gemini voice name (for example `Kore` or `Puck`). Gemini 3.8 TTS also supports custom voice design and voice replication, but those are separate flows with extra requirements.
+
+### Prebuilt studio voices (30)
+
+| Voice | Style | Voice | Style | Voice | Style |
+|---|---|---|---|---|---|
+| Zephyr | Bright | Puck | Upbeat | Charon | Informative |
+| Kore | Firm | Fenrir | Excitable | Leda | Youthful |
+| Orus | Firm | Aoede | Breezy | Callirrhoe | Easy-going |
+| Autonoe | Bright | Enceladus | Breathy | Iapetus | Clear |
+| Umbriel | Easy-going | Algieba | Smooth | Despina | Smooth |
+| Erinome | Clear | Algenib | Gravelly | Rasalgethi | Informative |
+| Laomedeia | Upbeat | Achernar | Soft | Alnilam | Firm |
+| Schedar | Even | Gacrux | Mature | Pulcherrima | Forward |
+| Achird | Friendly | Zubenelgenubi | Casual | Vindemiatrix | Gentle |
+| Sadachbia | Lively | Sadaltager | Knowledgeable | Sulafat | Warm |
+
+### How to choose
+
+- For a clear narrator, start with `Kore`, `Charon`, `Iapetus`, or `Schedar`.
+- For a brighter tone, try `Zephyr`, `Autonoe`, or `Puck`.
+- For a softer tone, try `Achernar`, `Despina`, or `Enceladus`.
+- Always test with your real script. Style labels are starting points, not guarantees.
+
+### Listen to samples
+
+You can hear and compare Gemini voices in:
+
+- Google AI Studio speech generation: https://aistudio.google.com/generate-speech
+- Gemini TTS docs: https://aistudio.google.com/docs/speech-generation
+- Official Cookbook TTS quickstart: https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_started_TTS.ipynb
+
+For Edge Neural TTS samples, generate them locally with the Presenter SDK or relay and review them before using them in a product.
+
+## Voice cloning and custom voices (Gemini)
+
+Gemini also supports voice design and voice replication through the Voices API. These are not the same as prebuilt voices.
+
+- **Voice design:** create a new voice from a text description.
+- **Voice replication:** replicate a speaker from reference audio plus consent audio.
+
+Important limits:
+
+- Voice replication requires a paid tier for Gemini 3.8 TTS models (Tier 1 or higher), per Google docs.
+- Consent and reference audio must come from the same adult speaker.
+- Replicated voices are not supported on Gemini Live Duplex.
+- For free tier narration, use prebuilt voices.
+
+See [Gemini TTS integration](/presenter-sdk-docs/gemini-tts/) for setup and safety notes.

@@ -3,13 +3,43 @@ title: Provider behaviour
 description: Provider abstraction, fallback and operational caveats.
 ---
 
-Presenter defines one provider interface and implements it for several cloud
-speech services, a browser-native path and a local model path. The narration
-engine treats them as interchangeable.
+Presenter SDK defines one provider interface and uses it across TTS providers. The narration engine treats providers as interchangeable where the contract is met.
 
-A configured adapter is not proof of production readiness. A provider is usable
-only when its credentials, region, runtime compatibility, quotas and error
-handling have been verified for your account.
+A configured adapter is not proof of production readiness. A provider is usable only when its credentials, region, runtime compatibility, quotas, and error handling have been verified for your account.
+
+## Provider types
+
+### Edge Neural TTS
+
+- Default primary provider in the web path.
+- Uses the SDK's neural TTS implementation.
+- Good default for pre-rendered or on-demand narration when available.
+- Treat endpoint availability as best effort; verify in your target environment.
+
+### Gemini TTS (optional)
+
+- Optional secondary provider in the web path.
+- The SDK calls your backend endpoint (default `/api/presenter/tts`) with `{text, voiceName}`.
+- Your backend calls Gemini TTS server side and returns `audioUrl` or `audioBase64`.
+- Use prebuilt Gemini voices for the simplest path.
+- Keep API keys server side.
+
+See [Gemini TTS integration](/presenter-sdk-docs/gemini-tts/) for setup.
+
+### Web Speech
+
+- Browser built-in fallback.
+- Useful as last resort when network providers fail.
+- Voice availability depends on the user's browser and operating system.
+- Do not use it as the primary quality path for production narration.
+
+## Fallback order (web `PresenterTTS`)
+
+The default order is:
+
+1. Edge Neural TTS
+2. Gemini TTS (only when available and quota allows)
+3. Web Speech (last resort)
 
 ## Fallback rules
 
@@ -18,5 +48,9 @@ Before enabling automatic fallback:
 - Preserve the selected voice and language where the fallback can support it.
 - Disclose the provider change to the listener.
 - Avoid silent quality downgrades.
-- Distinguish transient capacity errors from invalid requests and exhausted
-  quotas.
+- Distinguish transient capacity errors from invalid requests and exhausted quotas.
+- Keep fallback visible in logs/telemetry.
+
+## Gemini voice catalogue
+
+Gemini TTS prebuilt voices include names such as Kore, Puck, Charon, Fenrir, Zephyr, Leda, Orus, Aoede, and others. See [Voice catalogue](/presenter-sdk-docs/voices/) for the prebuilt list and sample sources.

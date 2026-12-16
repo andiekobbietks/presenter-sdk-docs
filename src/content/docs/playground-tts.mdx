@@ -3,21 +3,25 @@ title: Speech preview
 description: Try speech voices available in your browser.
 ---
 
-This playground uses the browser's built-in Web Speech API. It does not call the Presenter relay, consume provider credits or upload text/audio.
+This playground uses the browser's built-in Web Speech API. It does not call the Presenter relay, does not call Gemini, and does not consume provider credits or upload audio.
 
 <label for="preview-text">Text to speak</label>
-<textarea id="preview-text" rows="4">Welcome. Akwaaba. Jambo. Ẹ káàbọ̀. Barka da zuwa.</textarea>
+<textarea id="preview-text" rows="4">Welcome. Akwaaba. Jambo. ? k��b?'. Barka da zuwa.</textarea>
 
 <label for="preview-voice">Available browser voice</label>
-<select id="preview-voice"><option>Loading available voices…</option></select>
+<select id="preview-voice"><option>Loading available voices.</option></select>
 
 <div class="playground-actions">
   <button id="preview-speak" type="button">Speak</button>
   <button id="preview-stop" type="button">Stop</button>
   <button id="preview-refresh" type="button">Refresh voices</button>
 </div>
-<p id="preview-status" role="status" aria-live="polite">Checking browser speech support…</p>
+<p id="preview-status" role="status" aria-live="polite">Checking browser speech support.</p>
 
 <script is:inline src="/presenter-sdk-docs/playground.js"></script>
 
-This is deliberately labelled a browser preview. A provider-backed African-language playground will be enabled only after the relay has a verified public deployment, safe authentication, quota controls and live integration tests.
+This is deliberately labelled a browser preview.
+
+- For Edge Neural TTS and Gemini TTS, use the SDK/provider setup instead of this page.
+- For Gemini prebuilt voice names and sample sources, see [Voice catalogue](/presenter-sdk-docs/voices/) and [Gemini TTS integration](/presenter-sdk-docs/gemini-tts/).
+- A provider-backed playground should only be enabled after a verified public deployment, safe authentication, quota controls, and live integration tests.
