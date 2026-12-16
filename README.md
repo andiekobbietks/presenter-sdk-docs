@@ -21,6 +21,12 @@ guarantee, provider certification, or evidence that a language or accent is
 supported. African language fixtures remain explicitly unreviewed until
 native or fluent speakers complete the documented evaluation protocol.
 
+## Current documentation highlights
+
+- Voice catalogue: Edge Neural TTS catalogue plus Gemini TTS prebuilt voice catalogue (30 voices), with guidance and sample sources.
+- Gemini TTS integration: setup, backend contract, free tier/limits, voice replication notes, and Live/Duplex distinction.
+- Edge audio samples: embedded locally generated Presenter SDK samples (Sonia, Aria, Ryan) with voice ID, format, and provenance.
+
 ## Public edition
 
 This is a courtesy page for people assessing the product. It explains how the
