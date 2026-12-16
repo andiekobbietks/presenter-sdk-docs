@@ -1,0 +1,158 @@
+---
+title: Gemini TTS integration
+description: How Presenter SDK uses Gemini text to speech, what is implemented now, and what you need to run it safely.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
+This page explains the Gemini text to speech (TTS) path in Presenter SDK. It covers what the SDK does today, what you need to provide, and where Gemini Live and voice replication fit.
+
+<Aside type="note">
+Gemini TTS is a text-in, audio-out path. It is not the same as Gemini Live or Gemini Live Duplex, which are real-time bidirectional voice and video sessions.
+</Aside>
+
+## What is implemented now
+
+The TypeScript `PresenterTTS` provider follows this fallback order:
+
+1. Edge Neural TTS first.
+2. Gemini TTS when Gemini is available and quota allows it.
+3. Web Speech as the last resort.
+
+This means Gemini is an optional provider. Edge remains the primary path.
+
+### Current web contract
+
+`PresenterTTS` checks Gemini availability in the browser:
+
+- `window.__GEMINI_API_KEY__` is truthy, or
+- the app passes Gemini options when creating `PresenterTTS`.
+
+When Gemini is used, the SDK sends a POST request to a backend endpoint (default: `/api/presenter/tts`).
+
+Request JSON:
+
+```json
+{
+  "text": "Hello from Presenter SDK",
+  "voiceName": "Kore"
+}
+```
+
+Optional header (when a key pool is configured in the SDK):
+
+```http
+x-gemini-api-key: <server-side key value>
+```
+
+Expected response JSON:
+
+```json
+{
+  "audioUrl": "https://example.invalid/audio.wav",
+  "audioBase64": "<optional base64 audio>",
+  "duration": 0,
+  "wordBoundaries": [],
+  "sentenceBoundaries": []
+}
+```
+
+The SDK can use `audioUrl` or `audioBase64`. If `audioBase64` is returned, the SDK converts it to a playable Blob URL.
+
+## Why a backend is required
+
+Do not put a real Gemini API key in browser source code. The safe pattern is the same one used by Google AI Studio Build apps: the browser calls your server-side code, and the server-side code holds the secret and calls Gemini.
+
+For local development, run a local relay/server and point `geminiEndpoint` at it. For production, deploy the same endpoint shape with the secret stored in the host environment.
+
+## Local-first setup
+
+<Steps>
+1. Set a server-side environment variable.
+
+   ```powershell
+   $env:GEMINI_API_KEY="your-key"
+   ```
+
+2. Run a local relay/server that exposes `POST /api/presenter/tts`.
+
+   The relay should:
+   - read `GEMINI_API_KEY` from the environment
+   - call Gemini TTS server side
+   - return `audioBase64` (or `audioUrl`) to the browser
+
+3. Configure the SDK in the app before synthesis runs.
+
+   ```ts
+   import { PresenterTTS } from '<presenter-sdk-package>';
+
+   const tts = new PresenterTTS({
+     geminiEndpoint: 'http://localhost:3001/api/presenter/tts',
+     geminiCooldownMs: 60000
+   });
+   ```
+
+4. Keep the fallback order.
+
+   Use Gemini as an optional provider. Keep Edge as the primary path and Web Speech as the last resort.
+</Steps>
+
+## Gemini API TTS model choice
+
+The current Gemini TTS models documented by Google are:
+
+- `gemini-3.8-flash-tts` (higher quality, more control)
+- `gemini-3.8-flash-lite-tts` (lower latency, lower cost)
+
+The Gemini API TTS path uses the Gemini API `v1beta` surface. The official docs show the Interactions API request with `response_format: { type: "audio" }` and `generation_config.speech_config`.
+
+## Free tier and limits
+
+Google's Gemini API pricing page shows `gemini-3.8-flash-tts` and `gemini-3.8-flash-lite-tts` as free of charge on the Gemini API free tier for input and output tokens, with paid tiers also available. Free tier usage may be used to improve Google products, as stated on the pricing page.
+
+The real usage limit is not a fixed number of minutes. It depends on project rate limits (requests per minute, tokens per minute, requests per day) and model availability. Check your active limits in AI Studio:
+
+- https://aistudio.google.com/rate-limit?timeRange=last-28-days
+- https://ai.google.dev/gemini-api/docs/rate-limits
+- https://ai.google.dev/gemini-api/docs/pricing
+
+For Presenter SDK, treat Gemini free tier as limited and always keep Edge fallback enabled.
+
+## Prebuilt voices and voice cloning
+
+Prebuilt voices are the simplest option for narration. They do not require creating a custom voice.
+
+Voice replication is different:
+
+- It requires a paid tier for Gemini TTS models (Tier 1 or higher for Gemini 3.8 TTS, per Google docs).
+- It requires reference audio and a consent recording from the same adult speaker.
+- It is not the same as choosing a prebuilt voice.
+- It is not supported on `gemini-live-duplex-1`.
+
+If your goal is free tier narration, use prebuilt Gemini TTS voices and do not add voice replication.
+
+## Gemini Live and Duplex
+
+Gemini Live and Gemini Live Duplex are real-time session APIs. They are useful for live conversation, interruption, and camera or screen context.
+
+They are not a drop-in replacement for `PresenterTTS.synthesize(text)`.
+
+| Need | Use |
+|---|---|
+| Generate narration audio for known text | Gemini TTS |
+| Real-time two-way voice conversation | Gemini Live |
+| Full-duplex voice with live vision overlap | Gemini Live Duplex |
+
+## Reference material
+
+Official Google references:
+
+- Gemini TTS docs: https://aistudio.google.com/docs/speech-generation
+- Gemini API pricing: https://ai.google.dev/gemini-api/docs/pricing
+- Gemini API rate limits: https://ai.google.dev/gemini-api/docs/rate-limits
+- Voice replication: https://aistudio.google.com/docs/voice-replication
+- Gemini Live API: https://aistudio.google.com/docs/live-api
+- Gemini Live Duplex: https://aistudio.google.com/docs/live-api/duplex
+- Google Gemini Cookbook: https://github.com/google-gemini/cookbook
+- TTS quickstart notebook: https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_started_TTS.ipynb
+- Voices quickstart notebook: https://github.com/google-gemini/cookbook/blob/main/quickstarts/Get_Started_Voices.ipynb

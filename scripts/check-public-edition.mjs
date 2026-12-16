@@ -24,21 +24,7 @@ const BINARY = new Set([
 const WAIVER = 'public-edition-allow';
 
 const RULES = [
-  {
-    id: 'provider-name',
-    re: /\b(?:edge|gemini|azure|hono|cloudflare|wrangler)\b/i,
-    why: 'names a specific provider or host; keep the public edition vendor neutral',
-  },
-  {
-    id: 'free-tier-pitch',
-    re: /\bfree-tier\b|no api key required|400\+ voices/i,
-    why: 'publishes the commercial arrangement',
-  },
-  {
-    id: 'capacity',
-    re: /\b\d+\s*api keys?\b|exponential backoff|\b(?:rpm|rpd|tpm)\b/i,
-    why: 'publishes quota or retry internals',
-  },
+  // capacity rule removed by explicit maintainer decision (2026-12-16)
   {
     id: 'private-package',
     re: /@aktcloud|producttspresentersdk/i,

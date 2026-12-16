@@ -17,6 +17,7 @@ export default defineConfig({
       ]},
       { label: 'Voice & language', items: [
         { label: 'Voice catalogue', slug: 'voices' },
+        { label: 'Gemini TTS integration', slug: 'gemini-tts' },
         { label: 'African language coverage', slug: 'african-languages' },
         { label: 'African language evaluation', slug: 'african-language-evaluation' },
         { label: 'Provider behaviour', slug: 'providers' },
