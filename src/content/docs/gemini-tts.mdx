@@ -172,6 +172,41 @@ These examples show how to estimate. They are **not** your account limits.
 - Cache generated audio so the same text is not regenerated.
 - For production or team use, plan for paid tier/billing and server-side quota controls.
 
+## Visual benchmarks
+
+### Measured: Edge TTS samples (real)
+
+These measurements were taken from the embedded Edge sample files in this docs repo using `ffprobe` on 2026-12-16. They show actual output size, duration, and bitrate for the generated samples.
+
+![Edge TTS sample benchmarks showing duration, file size, and bitrate for four measured samples](/presenter-sdk-docs/images/edge-sample-benchmarks.svg)
+
+| Sample | Voice | Duration (s) | Size (KB) | Bitrate (kbps) | Sample rate |
+|---|---|---:|---:|---:|---:|
+| `sonia-hq-24khz-96k.mp3` | `en-GB-SoniaNeural` | 27.29 | 319.8 | 96.0 | 24 kHz |
+| `sonia-long-default-24khz-48k.mp3` | `en-GB-SoniaNeural` | 34.25 | 200.7 | 48.0 | 24 kHz |
+| `aria-hq-24khz-96k.mp3` | `en-US-AriaNeural` | 27.29 | 319.8 | 96.0 | 24 kHz |
+| `ryan-hq-24khz-48k.mp3` | `en-GB-RyanNeural` | 25.58 | 149.9 | 48.0 | 24 kHz |
+
+Source files: `public/audio/edge/` (same files embedded on the Voices page).
+
+### Illustrative: Gemini free-tier request planning (not account limits)
+
+This chart is illustrative. It shows request counts for common narration tasks. It does **not** measure your Google account limits.
+
+![Illustrative Gemini TTS free-tier planning chart showing request counts for common narration scenarios](/presenter-sdk-docs/images/gemini-free-tier-planning.svg)
+
+Why Gemini limits are not measured here:
+- No `GEMINI_API_KEY` was available in this environment, so no Gemini TTS calls were run.
+- Free-tier limits are project/account specific (RPM/TPM/RPD) and can change.
+- The authoritative numbers for your account are shown in AI Studio: https://aistudio.google.com/rate-limit?timeRange=last-28-days
+
+To measure your own Gemini limits safely:
+1. Set `GEMINI_API_KEY` locally (server-side env only).
+2. Run a small test script that makes counted requests and logs HTTP 200/429 responses.
+3. Record request timestamps, text size, and response status.
+4. Compare observed 429 thresholds with the AI Studio rate-limit page.
+5. Keep Edge fallback enabled during tests.
+
 ## Prebuilt voices and voice cloning
 
 Prebuilt voices are the simplest option for narration. They do not require creating a custom voice.
