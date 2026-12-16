@@ -1,9 +1,41 @@
 ---
 title: Narration and guided tours
-description: Presenter tour capabilities and integration model.
+description: Presenter UI toolkit, narration components, and guided tour model.
 ---
 
-The SDK models personas, product features, walkthrough steps, navigation actions and tour analytics.
+Presenter SDK includes a React UI toolkit for narrated product experiences. These components sit on top of the same narration and TTS engine.
+
+> **Preview note:** The images below are static UI previews (illustrative) generated for documentation. They show the intended component layout and controls, not a live Storybook embed.
+
+## UI toolkit components
+
+- `ProductPresenter` for product walkthroughs and route-based narration.
+- `NarrationDock` for play, pause, stop, and speed controls.
+- `NarrationCaption` for live captions.
+- `NarrationPlayer` and `WalkthroughController` for playback and guided step flow.
+- `PersonaSelector`, `PresenterChatPanel`, and `PresenterStudioModal` for persona and presenter workflows.
+
+## ProductPresenter layout
+
+`ProductPresenter` combines your product screen with narration controls and captions.
+
+![Static UI preview of ProductPresenter showing product content, narration caption, dock controls, and step progress](/presenter-sdk-docs/images/ui-product-presenter.png)
+
+## NarrationDock and caption
+
+`NarrationDock` gives users playback control. `NarrationCaption` shows the spoken text on screen.
+
+![Static UI preview of NarrationDock and NarrationCaption over a product page](/presenter-sdk-docs/images/ui-narration-dock.png)
+
+## Walkthrough controls
+
+`NarrationPlayer` handles a single narration. `WalkthroughController` handles step-by-step tour navigation.
+
+![Static UI preview of NarrationPlayer and WalkthroughController components](/presenter-sdk-docs/images/ui-walkthrough-controls.png)
+
+## Guided tour model
+
+The SDK models personas, product features, walkthrough steps, navigation actions, and tour analytics.
 
 A guided experience can be built around:
 1. A product manifest describing routes and features.
@@ -13,4 +45,4 @@ A guided experience can be built around:
 5. Stable target selectors for highlights.
 6. Completion and abandonment events.
 
-The current public playground is intentionally a design and integration guide rather than a fake live demo. An interactive tour sandbox will be added after the browser package entry point and public API contract have executable end-to-end coverage.
+An interactive tour sandbox will be added after the browser package entry point and public API contract have executable end-to-end coverage.
