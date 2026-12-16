@@ -23,9 +23,14 @@ native or fluent speakers complete the documented evaluation protocol.
 
 ## Current documentation highlights
 
-- Voice catalogue: Edge Neural TTS catalogue plus Gemini TTS prebuilt voice catalogue (30 voices), with guidance and sample sources.
-- Gemini TTS integration: setup, backend contract, free tier/limits, voice replication notes, and Live/Duplex distinction.
-- Edge audio samples: embedded locally generated Presenter SDK samples (Sonia, Aria, Ryan) with voice ID, format, and provenance.
+- **Voice catalogue** (`src/content/docs/voices.mdx`, live page `/presenter-sdk-docs/voices/`): Edge Neural TTS catalogue (bundled voice IDs by locale) plus Gemini TTS prebuilt voice catalogue (30 voices with style labels), selection guidance, official sample sources, and voice replication notes (paid tier, consent required, not Gemini Live Duplex).
+- **Gemini TTS integration** (`src/content/docs/gemini-tts.mdx`, live page `/presenter-sdk-docs/gemini-tts/`): what is implemented now in `PresenterTTS` (Edge first, Gemini optional, Web Speech last resort), backend endpoint contract (`POST /api/presenter/tts` with `text`/`voiceName`, returns `audioUrl` or `audioBase64`), local-first server-side key setup, Gemini 3.8 TTS model choice, free tier/rate-limit reality, and the difference between Gemini TTS and Gemini Live/Duplex.
+- **Embedded Edge audio samples** (`public/audio/edge/`, shown on `/presenter-sdk-docs/voices/`): locally generated Presenter SDK samples with provenance.
+  - `sonia-hq-24khz-96k.mp3`: `en-GB-SoniaNeural`, MP3 24 kHz 96 kbps mono, generated with `EdgeTTSNative.synthesize`.
+  - `sonia-long-default-24khz-48k.mp3`: `en-GB-SoniaNeural`, MP3 24 kHz 48 kbps mono, generated through local relay `POST /api/v1/tts/edge` (end-to-end path).
+  - `aria-hq-24khz-96k.mp3`: `en-US-AriaNeural`, MP3 24 kHz 96 kbps mono, generated with `EdgeTTSNative.synthesize`.
+  - `ryan-hq-24khz-48k.mp3`: `en-GB-RyanNeural`, MP3 24 kHz 48 kbps mono, generated with `EdgeTTSNative.synthesize`.
+- **Provider and quickstart pages**: `providers.mdx` explains fallback behaviour; `quickstart.mdx` includes optional Gemini TTS setup notes; `playground-tts.mdx` clarifies the browser Web Speech preview is not Edge or Gemini.
 
 ## Public edition
 
