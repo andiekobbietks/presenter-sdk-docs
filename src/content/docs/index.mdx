@@ -18,6 +18,32 @@ Presenter is a TypeScript-first, framework-agnostic toolkit for speech synthesis
 
 > **Status note:** This edition documents the public surface of the SDK. A documented capability is not automatically a guarantee that every provider, voice or deployment is currently available. See [provider behaviour](/providers/) and [African language coverage](/african-languages/).
 
+## Why it exists
+
+Presenter SDK was built for product teams that need to explain a product clearly, not just show it.
+
+Common problems it addresses:
+
+- **Product explanations are inconsistent.** The same product is demoed differently by different people, pages, or recordings.
+- **Static docs miss flow.** Screenshots and text do not show sequence, decision points, or what matters on each screen.
+- **Narration is hard to reuse.** Voice, captions, playback controls, and scripts are often rebuilt for each demo or launch.
+- **Voice experiences are fragile.** A single provider failure can break the whole experience if there is no fallback.
+- **Accessibility and language support arrive late.** Spoken guidance, captions, and local-language options are often added after the interface is already built.
+
+Presenter SDK combines a TTS engine, narration model, and UI toolkit so teams can package product walkthroughs, guided tours, and narrated interfaces as reusable product infrastructure.
+
+## UI toolkit
+
+The SDK includes React UI components for narrated product experiences:
+
+- `ProductPresenter` for product walkthroughs and route-based narration.
+- `NarrationDock` for play, pause, stop, and speed controls.
+- `NarrationCaption` for live captions.
+- `NarrationPlayer` and `WalkthroughController` for playback and guided step flow.
+- `PersonaSelector`, `PresenterChatPanel`, and `PresenterStudioModal` for persona and presenter workflows.
+
+These components are designed to work with the same TTS and narration engine, so teams do not need to rebuild playback UI for each product surface.
+
 ## Explore
 
 - **Build with Presenter:** install, configure and call the SDK.
