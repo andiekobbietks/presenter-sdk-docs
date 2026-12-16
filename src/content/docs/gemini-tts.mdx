@@ -97,6 +97,14 @@ For local development, run a local relay/server and point `geminiEndpoint` at it
    Use Gemini as an optional provider. Keep Edge as the primary path and Web Speech as the last resort.
 </Steps>
 
+<details>
+<summary>Narration explainer (Aria, US English, female)</summary>
+
+<audio controls preload="none" src="/presenter-sdk-docs/audio/narration/gemini-tts-local-first-setup-aria.mp3"></audio>
+
+Voice: `en-US-AriaNeural` (Aria). Format: MP3, 24 kHz, 96 kbps, mono. Generated with Presenter SDK Edge Neural TTS (local synthesis, 2026-12-16).
+</details>
+
 ## Gemini API TTS model choice
 
 The current Gemini TTS models documented by Google are:
@@ -166,11 +174,25 @@ These examples show how to estimate. They are **not** your account limits.
 
 ### Safe default for this SDK
 
-- Keep **Edge as primary**.
-- Use **Gemini as optional** for voices/quality comparisons.
-- Keep **Web Speech as last resort** only.
-- Cache generated audio so the same text is not regenerated.
-- For production or team use, plan for paid tier/billing and server-side quota controls.
+<Steps>
+1. Keep **Edge as primary**. It is the default path and should remain the first choice.
+
+2. Use **Gemini as optional** for selected voices or quality comparisons, not as the only path.
+
+3. Keep **Web Speech as last resort** only. Do not make it the primary production path.
+
+4. Cache generated audio so the same text is not regenerated repeatedly. This reduces cost, rate-limit pressure, and latency.
+
+5. For production or team use, plan for paid tier/billing and server-side quota controls.
+</Steps>
+
+<details>
+<summary>Narration explainer (Aria, US English, female)</summary>
+
+<audio controls preload="none" src="/presenter-sdk-docs/audio/narration/gemini-tts-safe-defaults-aria.mp3"></audio>
+
+Voice: `en-US-AriaNeural` (Aria). Format: MP3, 24 kHz, 96 kbps, mono. Generated with Presenter SDK Edge Neural TTS (local synthesis, 2026-12-16).
+</details>
 
 ## Visual benchmarks
 
@@ -200,12 +222,27 @@ Why Gemini limits are not measured here:
 - Free-tier limits are project/account specific (RPM/TPM/RPD) and can change.
 - The authoritative numbers for your account are shown in AI Studio: https://aistudio.google.com/rate-limit?timeRange=last-28-days
 
-To measure your own Gemini limits safely:
-1. Set `GEMINI_API_KEY` locally (server-side env only).
-2. Run a small test script that makes counted requests and logs HTTP 200/429 responses.
-3. Record request timestamps, text size, and response status.
-4. Compare observed 429 thresholds with the AI Studio rate-limit page.
-5. Keep Edge fallback enabled during tests.
+#### Measure your own Gemini limits safely
+
+<Steps>
+1. Set `GEMINI_API_KEY` locally as a server-side environment variable only. Do not paste the key into chat, browser code, or a committed file.
+
+2. Run a small test script that makes counted requests and logs HTTP 200 and 429 responses.
+
+3. Record request timestamps, text size, model name, and response status for each call.
+
+4. Compare the observed 429 thresholds with the AI Studio rate-limit page for your project.
+
+5. Keep Edge fallback enabled during tests so narration still works when Gemini is rate limited or unavailable.
+</Steps>
+
+<details>
+<summary>Narration explainer (Aria, US English, female)</summary>
+
+<audio controls preload="none" src="/presenter-sdk-docs/audio/narration/gemini-tts-measure-your-own-limits-aria.mp3"></audio>
+
+Voice: `en-US-AriaNeural` (Aria). Format: MP3, 24 kHz, 96 kbps, mono. Generated with Presenter SDK Edge Neural TTS (local synthesis, 2026-12-16).
+</details>
 
 ## Prebuilt voices and voice cloning
 
