@@ -118,6 +118,60 @@ The real usage limit is not a fixed number of minutes. It depends on project rat
 
 For Presenter SDK, treat Gemini free tier as limited and always keep Edge fallback enabled.
 
+## What a free Google account can do (practical view)
+
+This section is practical guidance, not a guarantee. Exact limits vary by account, project, model, and time. Check your own rate-limit page for the numbers that apply to you.
+
+### Voices you can use
+
+- **30 prebuilt Gemini TTS voices** are available (see the [Voice catalogue](/voices/)). You can pick any of these by `voiceName` (for example `Kore`, `Puck`, `Charon`).
+- **No voice replication on free tier.** Voice replication/custom voice from reference audio requires paid Tier 1 or higher for Gemini 3.8 TTS models, plus reference and consent audio from the same adult speaker.
+- **No Gemini Live Duplex voice replication.**
+
+### How to think about "how much"
+
+Gemini TTS usage is limited by rate limits, not by a published "X minutes free" bundle. The limits that matter are:
+
+| Limit | What it means | Why it matters |
+|---|---|---|
+| RPM (requests per minute) | How many TTS calls you can make each minute | A burst of narrations can hit this first |
+| TPM (tokens per minute) | How much text/audio token throughput per minute | Longer scripts use more budget |
+| RPD (requests per day) | How many TTS calls per day | Caps total daily generations |
+
+Your actual RPM/TPM/RPD values are shown in AI Studio for your project. Do not assume another project's numbers match yours.
+
+### Illustrative planning examples (assumptions labelled)
+
+These examples show how to estimate. They are **not** your account limits.
+
+1. **Short UI narration**
+   - Text: "Welcome. This screen shows your project summary." (9 words)
+   - Calls: 1 Gemini TTS request
+   - If your project allows 10 RPM (example assumption), you could generate up to 10 short narrations per minute in bursts, but only until you hit RPD/TPM.
+
+2. **Product walkthrough with 10 steps**
+   - Text: 10 short paragraphs, one per step
+   - Calls: 10 Gemini TTS requests (one per step) or 1 request if you send one combined script
+   - Trade-off: one request is simpler; per-step requests give per-step audio/caching/control.
+
+3. **Daily demo prep (illustrative)**
+   - 20 narration clips generated during testing
+   - Calls: 20 requests plus any retries
+   - If a request fails with rate limit, Presenter SDK can cool down Gemini and fall back to Edge (if configured as primary/fallback path).
+
+4. **Voice audition across prebuilt voices**
+   - 30 voices x 1 short sample sentence = 30 requests
+   - Useful for choosing a voice, but it consumes request budget quickly on free tier.
+   - Practical tip: audition 3 to 5 candidate voices first (3 to 5 requests), then generate the full set only when needed.
+
+### Safe default for this SDK
+
+- Keep **Edge as primary**.
+- Use **Gemini as optional** for voices/quality comparisons.
+- Keep **Web Speech as last resort** only.
+- Cache generated audio so the same text is not regenerated.
+- For production or team use, plan for paid tier/billing and server-side quota controls.
+
 ## Prebuilt voices and voice cloning
 
 Prebuilt voices are the simplest option for narration. They do not require creating a custom voice.
