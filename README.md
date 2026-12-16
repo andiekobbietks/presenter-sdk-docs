@@ -24,14 +24,18 @@ native or fluent speakers complete the documented evaluation protocol.
 ## Public edition
 
 This is a courtesy page for people assessing the product. It explains how the
-SDK behaves and what an integration looks like. It deliberately omits provider
-names, quota arrangements, internal source layout and client-specific examples.
+SDK behaves and what an integration looks like.
 
-Because content is re-synced from the private source, a sync can restore those
-details. `npm run check:public` fails the build if it finds a provider name, a
-quota figure, a private package name, an internal path, client detail or a
-network address in `src/`, `public/` or this file. The Pages workflow runs the
-same check before every build.
+Provider names may be used where they help explain a real integration (for
+example Gemini TTS setup). Content must still avoid private package names,
+internal source layout, client-specific details, secrets, private workspace
+links, and accidental network addresses.
+
+Because content is re-synced from the private source, a sync can restore
+unwanted details. `npm run check:public` fails the build if it finds a private
+package name, an internal path, client detail, a network address, a secret
+name, or a private builder workspace link in `src/`, `public/` or this file.
+The Pages workflow runs the same check before every build.
 
 ## Local development
 
