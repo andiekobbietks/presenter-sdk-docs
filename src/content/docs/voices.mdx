@@ -28,6 +28,23 @@ This catalogue lists 318 voices across 142 languages in this edition. Examples r
 
 A voice being present in the bundled list does not prove that the underlying provider still accepts it. Refresh and exercise the catalogue in provider integration tests before making live availability claims.
 
+### Edge TTS samples (generated with Presenter SDK)
+
+These samples were generated locally with the Presenter SDK Edge Neural TTS path (`EdgeTTSNative.synthesize`) on 2026-12-16. They are included so you can hear real output from this provider path.
+
+| Voice | Voice ID | Format | Source | Sample |
+|---|---|---|---|---|
+| Sonia (UK English, female) | `en-GB-SoniaNeural` | MP3, 24 kHz, 96 kbps, mono | Presenter SDK Edge Neural TTS, local synthesis | <audio controls preload="none" src="/presenter-sdk-docs/audio/edge/sonia-hq-24khz-96k.mp3"></audio> |
+| Sonia (UK English, female, longer sample) | `en-GB-SoniaNeural` | MP3, 24 kHz, 48 kbps, mono | Presenter SDK Edge Neural TTS, local synthesis via relay endpoint | <audio controls preload="none" src="/presenter-sdk-docs/audio/edge/sonia-long-default-24khz-48k.mp3"></audio> |
+| Aria (US English, female) | `en-US-AriaNeural` | MP3, 24 kHz, 96 kbps, mono | Presenter SDK Edge Neural TTS, local synthesis | <audio controls preload="none" src="/presenter-sdk-docs/audio/edge/aria-hq-24khz-96k.mp3"></audio> |
+| Ryan (UK English, male) | `en-GB-RyanNeural` | MP3, 24 kHz, 48 kbps, mono | Presenter SDK Edge Neural TTS, local synthesis | <audio controls preload="none" src="/presenter-sdk-docs/audio/edge/ryan-hq-24khz-48k.mp3"></audio> |
+
+Sample text used for the short samples:
+
+> "Welcome to this Presenter SDK audio quality test. This sample is a little longer so you can hear pacing, clarity, and pronunciation. Good narration should sound steady, natural, and easy to follow. When the voice is clear, listeners can focus on the message instead of the mechanics of playback. This test also helps confirm that the generated file is saved correctly and can be played back on your machine."
+
+The long Sonia sample used a different test sentence and was generated through the local relay (`POST /api/v1/tts/edge`) to confirm the end-to-end path.
+
 ## Gemini TTS prebuilt voices
 
 When you use the Gemini TTS provider, you select a Gemini voice name (for example `Kore` or `Puck`). Gemini 3.8 TTS also supports custom voice design and voice replication, but those are separate flows with extra requirements.
