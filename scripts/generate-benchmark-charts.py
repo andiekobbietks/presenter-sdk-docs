@@ -57,21 +57,30 @@ fig.savefig(out / 'edge-sample-benchmarks.svg', format='svg', bbox_inches='tight
 fig.savefig(out / 'edge-sample-benchmarks.png', format='png', dpi=180, bbox_inches='tight')
 plt.close(fig)
 
-# Illustrative Gemini planning (NOT measured account limits)
+# Deterministic Gemini planning from observed AI Studio baseline (2026-12-17)
+# Source: AI Studio rate-limit page (Free tier), model row: Gemini 3.8 Flash Lite TTS
+# Observed limits: RPM 3, TPM 10K, RPD 10 (usage at capture not used as baseline)
+rpm, tpm, rpd = 3, 10000, 10
 scenarios = ['1 short\nnarration', '10-step\nwalkthrough', '20 demo\nclips/day', '30-voice\naudition', '5-voice\naudition']
 requests = [1, 10, 20, 30, 5]
-notes = ['1 req', '10 req', '20 req\n+ retries', '30 req', '5 req']
+fits = [r <= rpd for r in requests]
+minutes = [int(np.ceil(r / rpm)) for r in requests]
+colors = ['#2E7D5B' if ok else '#C94A4A' for ok in fits]
+notes = [f"{r} req\n{'fits RPD' if ok else 'over RPD'}\n{m} min@RPM" for r, ok, m in zip(requests, fits, minutes)]
 
-fig, ax = plt.subplots(figsize=(8.5, 3.8), constrained_layout=True)
-bars = ax.bar(scenarios, requests, color=['#2E7D5B', '#3558A8', '#3558A8', '#C97B2A', '#2E7D5B'])
-ax.set_title('Gemini TTS request planning by scenario (deterministic counts; apply your RPM/RPD baseline)', fontsize=10.5, fontweight='bold')
+fig, ax = plt.subplots(figsize=(9.2, 4.2), constrained_layout=True)
+bars = ax.bar(scenarios, requests, color=colors)
+ax.axhline(rpd, color='#C97B2A', linestyle='--', linewidth=1.2, label=f'RPD limit = {rpd}')
+ax.axhline(rpm, color='#5B8DEF', linestyle=':', linewidth=1.2, label=f'RPM limit = {rpm}')
+ax.set_title('Gemini 3.8 Flash Lite TTS capacity (observed baseline: RPM 3, TPM 10K, RPD 10; Free tier, 2026-12-17)', fontsize=10, fontweight='bold')
 ax.set_ylabel('TTS requests (count)')
-ax.bar_label(bars, labels=notes, fontsize=8)
+ax.bar_label(bars, labels=notes, fontsize=7.5)
 ax.set_ylim(0, 36)
+ax.legend(fontsize=8, loc='upper right')
 ax.spines['top'].set_visible(False)
 ax.spines['right'].set_visible(False)
 ax.tick_params(axis='x', labelsize=8)
-fig.text(0.5, -0.03, 'Request counts are deterministic per scenario. Your actual capacity depends on your project baseline (RPM/TPM/RPD) in AI Studio. Retries/failures may add requests.', ha='center', fontsize=7, color='#444444')
+fig.text(0.5, -0.04, 'Source: AI Studio rate-limit page (Free tier) observed via connected browser session on 2026-12-17. Baseline is account/project/model specific; recheck your own page.', ha='center', fontsize=6.8, color='#444444')
 fig.savefig(out / 'gemini-free-tier-planning.svg', format='svg', bbox_inches='tight')
 fig.savefig(out / 'gemini-free-tier-planning.png', format='png', dpi=180, bbox_inches='tight')
 plt.close(fig)

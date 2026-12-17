@@ -211,30 +211,37 @@ These measurements were taken from the embedded Edge sample files in this docs r
 
 Source files: `public/audio/edge/` (same files embedded on the Voices page).
 
-### Deterministic request planning (use your own baseline)
+### Deterministic request planning (measured baseline)
 
-Yes, the maths is deterministic once you have a baseline. The baseline is your project's rate limits from AI Studio (RPM, TPM, RPD). Those values are account/project/model specific and can change, so this page does not hardcode them as "your" limits.
+Yes, the maths is deterministic once you have a baseline. The baseline below was read from your AI Studio rate-limit page (Free tier) via the connected browser session on 2026-12-17.
+
+**Observed baseline (Gemini 3.8 Flash Lite TTS, Free tier, 2026-12-17):**
+- RPM: 3
+- TPM: 10K
+- RPD: 10
+
+Source: `https://aistudio.google.com/rate-limit?timeRange=last-28-days` (rate-limit table row: "Gemini 3.8 Flash Lite TTS | Multi-modal generative models | 2 / 3 | 57 / 10K | 2 / 10"). The values used here are the limits (denominators), not the usage at capture time.
 
 **Formula (deterministic):**
 - Max requests per day = `RPD`
 - Max burst requests per minute = `min(requests you need, RPM)`
-- Max requests by token budget = `floor(TPM_budget / tokens_per_request)` (model/token accounting depends on request size)
+- Minutes needed by RPM = `ceil(requests / RPM)` (ignoring TPM/other limits)
 
-![Gemini TTS request planning chart showing deterministic request counts for common narration scenarios](/presenter-sdk-docs/images/gemini-free-tier-planning.svg)
+![Gemini 3.8 Flash Lite TTS capacity chart using observed Free tier baseline RPM 3, TPM 10K, RPD 10 on 2026-12-17](/presenter-sdk-docs/images/gemini-free-tier-planning.svg)
 
-| Usage pattern | Requests needed | Deterministic result given your baseline |
-|---|---:|---|
-| 1 short narration | 1 | Possible if `RPD >= 1` and `RPM >= 1` |
-| 10-step walkthrough (1 request per step) | 10 | Possible in one day if `RPD >= 10`; fastest burst needs `RPM >= 10` or multiple minutes |
-| 20 demo clips | 20 | Possible in one day if `RPD >= 20` (plus retries) |
-| 30-voice audition (1 sample each) | 30 | Possible in one day if `RPD >= 30`; may need several minutes depending on RPM |
-| 5-voice audition (1 sample each) | 5 | Possible in one day if `RPD >= 5` |
+| Usage pattern | Requests needed | Fits RPD (10)? | Minutes by RPM (3) | Result (deterministic) |
+|---|---:|---:|---:|---|
+| 1 short narration | 1 | Yes | 1 | Possible now (uses 1 of 10 daily requests) |
+| 10-step walkthrough (1 request per step) | 10 | Yes | 4 | Possible in one day, but needs ~4 minutes at 3 RPM |
+| 20 demo clips | 20 | No | 7 | Not in one free-tier day (20 > 10 RPD) |
+| 30-voice audition (1 sample each) | 30 | No | 10 | Not in one free-tier day (30 > 10 RPD) |
+| 5-voice audition (1 sample each) | 5 | Yes | 2 | Possible (uses 5 of 10 daily requests) |
 
-**Example only (assumption, not your account):** if a project baseline were `RPM=3`, `RPD=10`, then a 10-step walkthrough would need 10 requests: within daily limit, but not in one minute (would take at least 4 minutes at 3 RPM, ignoring other limits). Check your real baseline here: https://aistudio.google.com/rate-limit?timeRange=last-28-days
-
-Why this is still not "measured" here:
-- No `GEMINI_API_KEY` was available in this environment, so no Gemini TTS calls were run.
-- The chart shows request counts for scenarios; it does not claim a universal free-tier RPD/RPM.
+**Notes:**
+- This is your observed project baseline, not a universal Google limit. Limits vary by account/project/model and can change.
+- TPM (10K) can also limit long inputs; short narration text usually fits well below this, but measure if scripts are long.
+- Retries on 429/errors consume extra requests.
+- Recheck your own page: https://aistudio.google.com/rate-limit?timeRange=last-28-days
 
 #### Measure your own Gemini limits safely
 
