@@ -1,6 +1,6 @@
 openapi: 3.0.3
 info:
-  title: Presenter TTS SDK: Relay API
+  title: "Presenter TTS SDK: Relay API"
   description: |
     OpenAPI specification for the Presenter TTS SDK relay endpoints.
     The contract is shared by the TypeScript and Kotlin clients. Generate client
@@ -31,6 +31,10 @@ info:
     url: https://github.com/andiekobbietks/presenter-sdk-docs
 
 security: []
+
+servers:
+  - url: https://your-relay.example.com
+    description: Replace with your deployed relay base URL.
 
 paths:
   /health:

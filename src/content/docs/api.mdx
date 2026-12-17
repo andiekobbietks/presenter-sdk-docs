@@ -1,15 +1,30 @@
 ---
 title: OpenAPI contract
 description: Presenter Relay API specification.
+template: splash
 ---
 
 The published contract is [`openapi.yaml`](https://github.com/andiekobbietks/presenter-sdk-docs/blob/main/public/openapi.yaml) (OpenAPI 3.0.3).
 
-<scalar-api-reference
-  id="presenter-api"
-  spec-url="/presenter-sdk-docs/openapi.yaml"
-></scalar-api-reference>
+This page renders the contract with Scalar API Reference. If the interactive viewer does not load (for example, if the CDN script is blocked), use the YAML link above.
 
-<script is:inline src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+<div class="api-reference-wrap">
+  <script
+    is:inline
+    id="api-reference"
+    data-url="/presenter-sdk-docs/openapi.yaml"
+    data-configuration='{"theme":"default","layout":"modern","hideDarkModeToggle":false,"showSidebar":true}'></script>
+  <script is:inline src="https://cdn.jsdelivr.net/npm/@scalar/api-reference"></script>
+</div>
+
+<style>{`
+  .api-reference-wrap {
+    margin-top: 1rem;
+  }
+  /* Give the embedded reference more room inside Starlight content */
+  .sl-markdown-content .api-reference-wrap {
+    max-width: 100%;
+  }
+`}</style>
 
 > **Contract status:** this specification is a starting point. It describes the shape of the relay API, not a hosted service you can call today. The placeholder server URL must be replaced by your own configured deployment URL, and the documented operations should be checked against your build before you rely on them.
