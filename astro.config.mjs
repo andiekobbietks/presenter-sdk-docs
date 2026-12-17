@@ -29,6 +29,7 @@ export default defineConfig({
       { label: 'Playgrounds', items: [
         { label: 'Speech preview', slug: 'playground-tts' },
         { label: 'Narration & tours', slug: 'playground-tours' },
+        { label: 'UI toolkit (Storybook)', slug: 'ui-toolkit' },
       ]},
       { label: 'Case study', items: [
         { label: 'AFJ Cardiff, Movement as Memory', slug: 'case-study-afj-cardiff' },

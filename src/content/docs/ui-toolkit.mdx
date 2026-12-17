@@ -1,0 +1,35 @@
+---
+title: UI toolkit (Storybook)
+description: Live Storybook build for Presenter SDK UI components.
+---
+
+This page embeds a static Storybook build for the Presenter SDK UI components. It is generated from the SDK UI source and stories, then published with the docs site.
+
+Use it to inspect the real component UI (tokens, states, controls) without running Storybook locally.
+
+<iframe
+  src="/presenter-sdk-docs/storybook/index.html"
+  title="Presenter SDK UI toolkit Storybook"
+  style="width: 100%; min-height: 900px; border: 1px solid #d1d5db; border-radius: 12px; background: #ffffff;"
+  loading="lazy"
+></iframe>
+
+## Included stories (minimal scaffold)
+
+- `UI/NarrationCaption`
+- `UI/NarrationDock`
+- `UI/NarrationPlayer`
+
+## Local Storybook commands
+
+```powershell
+cd C:\Users\Admin\presenter-sdk
+npm install
+npm run storybook
+```
+
+Static build:
+
+```powershell
+npm run build-storybook
+```

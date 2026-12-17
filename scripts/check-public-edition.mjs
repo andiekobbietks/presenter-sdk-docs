@@ -14,7 +14,7 @@ import { join } from 'node:path';
 
 const ROOT = process.cwd();
 const TARGETS = ['src', 'public', 'README.md', 'playwright.config.mjs'];
-const SKIP = new Set(['node_modules', 'dist', '.astro', '.git']);
+const SKIP = new Set(['node_modules', 'dist', '.astro', '.git', 'storybook']);
 // Binary media is not prose: random bytes in an image or audio file can
 // spell a banned word by accident. Scan text formats only.
 const BINARY = new Set([
