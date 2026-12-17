@@ -65,6 +65,56 @@ Do not put a real Gemini API key in browser source code. The safe pattern is the
 
 For local development, run a local relay/server and point `geminiEndpoint` at it. For production, deploy the same endpoint shape with the secret stored in the host environment.
 
+## PowerShell SOP (local, safe)
+
+Use this when you want to run Gemini TTS locally without exposing the key.
+
+<Steps>
+1. Open PowerShell and go to your project folder.
+
+   ```powershell
+   cd C:\path\to\your\project
+   ```
+
+2. Set the key for this PowerShell session only (not saved, not committed).
+
+   ```powershell
+   $env:GEMINI_API_KEY="PASTE_YOUR_KEY_HERE"
+   ```
+
+3. Check the key is set without printing it.
+
+   ```powershell
+   if ($env:GEMINI_API_KEY) { "GEMINI_API_KEY is set" } else { "GEMINI_API_KEY is NOT set" }
+   ```
+
+4. Run your local Gemini generation/test command (example: baseline sample script).
+
+   ```powershell
+   node scripts/generate-gemini-baseline-samples.mjs --out public/audio/gemini
+   ```
+
+5. Confirm output files were created.
+
+   ```powershell
+   Get-ChildItem public\audio\gemini | Select-Object Name,Length
+   ```
+
+6. Remove the key from the session when done (optional).
+
+   ```powershell
+   Remove-Item Env:\GEMINI_API_KEY
+   ```
+
+7. Before pushing, confirm no secret file is staged.
+
+   ```powershell
+   git status
+   ```
+</Steps>
+
+**Do not:** paste the key into chat, commit `.env` files, or put the key in browser code.
+
 ## Local-first setup
 
 <Steps>
