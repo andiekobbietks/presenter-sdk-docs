@@ -5,7 +5,7 @@ description: Presenter UI toolkit, narration components, and guided tour model.
 
 Presenter SDK includes a React UI toolkit for narrated product experiences. These components sit on top of the same narration and TTS engine.
 
-> **Preview note:** The images below are static UI previews (illustrative) generated for documentation. They show the intended component layout and controls, not a live Storybook embed.
+> **Preview note:** The images below are static UI previews (illustrative) generated for documentation. They show intended component layout and controls, not a live Storybook embed. Colours and surfaces use the Presenter SDK design tokens (source: `brand/tokens.json` in the SDK repo).
 
 ## UI toolkit components
 
@@ -15,23 +15,38 @@ Presenter SDK includes a React UI toolkit for narrated product experiences. Thes
 - `NarrationPlayer` and `WalkthroughController` for playback and guided step flow.
 - `PersonaSelector`, `PresenterChatPanel`, and `PresenterStudioModal` for persona and presenter workflows.
 
+## Design tokens used in these previews
+
+The previews use the actual Presenter theme token values:
+
+- **Slate tonal ramp (dark surfaces):** `slate-950` `#020617` (background), `slate-900` `#0F172A` (surface), `slate-800` `#1E293B` (raised), `slate-700` `#334155` (border), `slate-400` `#94A3B8` (muted text), `slate-100` `#F1F5F9` (text).
+- **Cyan interactive ramp:** `cyan-400` `#22D3EE` (accent/focus), `cyan-500` `#06B6D4` (strong/progress), `cyan-950` `#083344` (deep selected state).
+- **Teal primary action:** `#005B54` (accent), with hover/pressed variants `#004A44` / `#00473F`.
+- **Typography/radius/shadow tokens:** IBM Plex Sans, radii `8px/12px/16px/24px`, shadow tokens from `tokens.json`.
+
 ## ProductPresenter layout
 
 `ProductPresenter` combines your product screen with narration controls and captions.
 
-![Static UI preview of ProductPresenter showing product content, narration caption, dock controls, and step progress](/presenter-sdk-docs/images/ui-product-presenter.png)
+![Static UI preview of ProductPresenter using Presenter SDK slate and cyan token ramp, showing product content, narration caption, dock controls, and step progress](/presenter-sdk-docs/images/ui-product-presenter.png)
+
+Figure: ProductPresenter preview. Surface uses `slate-900/800/700`; caption and active states use `cyan-400`; primary action uses teal `#005B54`; progress bar uses `cyan-400`.
 
 ## NarrationDock and caption
 
 `NarrationDock` gives users playback control. `NarrationCaption` shows the spoken text on screen.
 
-![Static UI preview of NarrationDock and NarrationCaption over a product page](/presenter-sdk-docs/images/ui-narration-dock.png)
+![Static UI preview of NarrationDock and NarrationCaption using Presenter SDK dark slate surface, teal play button, and cyan progress accent](/presenter-sdk-docs/images/ui-narration-dock.png)
+
+Figure: NarrationDock + NarrationCaption preview. Dock sits on `slate-800` raised surface with `slate-700` border; Play uses teal primary; speed/progress uses `cyan-500`.
 
 ## Walkthrough controls
 
 `NarrationPlayer` handles a single narration. `WalkthroughController` handles step-by-step tour navigation.
 
-![Static UI preview of NarrationPlayer and WalkthroughController components](/presenter-sdk-docs/images/ui-walkthrough-controls.png)
+![Static UI preview of NarrationPlayer and WalkthroughController using Presenter SDK token ramp for steps, controls, and progress](/presenter-sdk-docs/images/ui-walkthrough-controls.png)
+
+Figure: NarrationPlayer + WalkthroughController preview. Step states map to token ramps (done = `cyan-900` `#164E63` with `cyan-400` text, active = `cyan-950` `#083344` with `cyan-500` border, next = `slate-800` `#1E293B` with `slate-700` border). Controls reuse the same teal primary (`#005B54`) and cyan progress tokens (`cyan-500` `#06B6D4`).
 
 ## Guided tour model
 
