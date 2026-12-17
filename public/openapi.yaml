@@ -49,46 +49,84 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/HealthResponse'
-        '503':
-          description: Relay is degraded (no available provider capacity)
 
-  /api/v1/tts/neural:
+  /openapi.json:
+    get:
+      summary: OpenAPI spec pointer
+      description: Returns a JSON pointer to the OpenAPI spec.
+      operationId: getOpenApiPointer
+      responses:
+        '200':
+          description: Pointer response
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+
+  /api/presenter/tts:
     post:
-      summary: Neural TTS synthesis
+      summary: Presenter web SDK Gemini TTS contract
       description: |
-        Synthesizes speech using a neural TTS provider reached through the relay.
-        Returns MP3 audio binary. Voice coverage, access and quota depend on the
-        deployment and licence you configure.
-      operationId: synthesizeNeuralTTS
+        Backend contract used by the web PresenterTTS Gemini path.
+        Accepts text and a Gemini prebuilt voice name, calls Gemini TTS server side,
+        and returns base64 audio (or audio URL) for browser playback.
+      operationId: presenterTts
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/NeuralTTSRequest'
+              $ref: '#/components/schemas/PresenterTTSRequest'
+      responses:
+        '200':
+          description: Audio generated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PresenterTTSResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '502':
+          description: Upstream Gemini TTS failure
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Gemini key not configured
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/tts/edge:
+    post:
+      summary: Edge TTS synthesis
+      description: Synthesizes speech using the Edge Neural TTS relay path. Returns MP3 audio binary.
+      operationId: synthesizeEdgeTTS
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EdgeTTSRequest'
       responses:
         '200':
           description: Audio synthesized successfully
           content:
-            audio/mp3:
+            audio/mpeg:
               schema:
                 type: string
                 format: binary
-          headers:
-            X-Provider:
-              schema: { type: string }
-              description: "neural-tts-native"
-            X-Duration:
-              schema: { type: number }
-              description: Estimated duration in seconds
-            X-Voice:
-              schema: { type: string }
-              description: Voice ID used
-            Cache-Control:
-              schema: { type: string }
-              description: "public, max-age=86400"
         '400':
-          description: Invalid request (missing text)
+          description: Invalid request
           content:
             application/json:
               schema:
@@ -100,27 +138,68 @@ paths:
               schema:
                 $ref: '#/components/schemas/ErrorResponse'
 
-  /api/v1/tts/proxy:
+  /api/v1/tts/formatted:
     post:
-      summary: Proxied TTS synthesis
-      description: |
-        Routes synthesis through a configured upstream provider and returns a
-        structured result. Provider choice, model and quota are deployment
-        configuration and are not published in this edition.
-      operationId: synthesizeProxyTTS
+      summary: Formatted TTS synthesis
+      description: Synthesizes speech and returns the requested output format when supported by the relay runtime.
+      operationId: synthesizeFormattedTTS
       requestBody:
         required: true
         content:
           application/json:
             schema:
-              $ref: '#/components/schemas/ProxyTTSRequest'
+              $ref: '#/components/schemas/FormattedTTSRequest'
       responses:
         '200':
-          description: Proxied TTS result
+          description: Audio synthesized successfully
+          content:
+            application/octet-stream:
+              schema:
+                type: string
+                format: binary
+        '400':
+          description: Invalid request
           content:
             application/json:
               schema:
-                $ref: '#/components/schemas/ProxyTTSResponse'
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: Format/provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '503':
+          description: Transcoder unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /api/v1/tts/gemini:
+    post:
+      summary: Gemini TTS proxy
+      description: Server-side Gemini TTS/proxy route exposed by the relay.
+      operationId: synthesizeGeminiTTS
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/GeminiTTSRequest'
+      responses:
+        '200':
+          description: Gemini result
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeminiTTSResponse'
+        '400':
+          description: Invalid request
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
         '502':
           description: Upstream provider failed
           content:
@@ -131,9 +210,7 @@ paths:
   /api/v1/tts/batch:
     post:
       summary: Batch TTS pre-generation (CI/CD)
-      description: |
-        Synthesizes multiple texts in batch. Used for CI/CD pre-generation
-        of audio files. Returns metadata (duration, size) for each item.
+      description: Synthesizes multiple texts in batch and returns metadata for each item.
       operationId: batchSynthesize
       requestBody:
         required: true
@@ -151,6 +228,86 @@ paths:
 
 components:
   schemas:
+    PresenterTTSRequest:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+          description: Text to synthesize.
+        voiceName:
+          type: string
+          description: Gemini prebuilt voice name.
+          example: Kore
+        model:
+          type: string
+          description: Gemini TTS model id.
+          example: gemini-3.8-flash-tts
+
+    PresenterTTSResponse:
+      type: object
+      properties:
+        audioBase64:
+          type: string
+          description: Base64-encoded audio bytes.
+        audioUrl:
+          type: string
+          description: Optional audio URL.
+        duration:
+          type: number
+        voiceName:
+          type: string
+        model:
+          type: string
+        wordBoundaries:
+          type: array
+          items:
+            type: object
+        sentenceBoundaries:
+          type: array
+          items:
+            type: object
+
+    EdgeTTSRequest:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+        voiceId:
+          type: string
+          example: en-GB-SoniaNeural
+
+    FormattedTTSRequest:
+      type: object
+      required: [text, format]
+      properties:
+        text:
+          type: string
+        voiceId:
+          type: string
+        format:
+          type: string
+          description: Requested audio format id.
+        providerOrder:
+          type: array
+          items:
+            type: string
+
+    GeminiTTSRequest:
+      type: object
+      required: [text]
+      properties:
+        text:
+          type: string
+        voiceName:
+          type: string
+          example: Kore
+
+    GeminiTTSResponse:
+      type: object
+      additionalProperties: true
+
     HealthResponse:
       type: object
       properties:

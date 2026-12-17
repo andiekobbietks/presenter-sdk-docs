@@ -126,6 +126,8 @@ Use this when you want to run Gemini TTS locally without exposing the key.
 
 2. Run a local relay/server that exposes `POST /api/presenter/tts`.
 
+   The included Hono relay in the SDK repo includes this route.
+
    The relay should:
    - read `GEMINI_API_KEY` from the environment
    - call Gemini TTS server side
