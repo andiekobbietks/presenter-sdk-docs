@@ -211,16 +211,30 @@ These measurements were taken from the embedded Edge sample files in this docs r
 
 Source files: `public/audio/edge/` (same files embedded on the Voices page).
 
-### Illustrative: Gemini free-tier request planning (not account limits)
+### Deterministic request planning (use your own baseline)
 
-This chart is illustrative. It shows request counts for common narration tasks. It does **not** measure your Google account limits.
+Yes, the maths is deterministic once you have a baseline. The baseline is your project's rate limits from AI Studio (RPM, TPM, RPD). Those values are account/project/model specific and can change, so this page does not hardcode them as "your" limits.
 
-![Illustrative Gemini TTS free-tier planning chart showing request counts for common narration scenarios](/presenter-sdk-docs/images/gemini-free-tier-planning.svg)
+**Formula (deterministic):**
+- Max requests per day = `RPD`
+- Max burst requests per minute = `min(requests you need, RPM)`
+- Max requests by token budget = `floor(TPM_budget / tokens_per_request)` (model/token accounting depends on request size)
 
-Why Gemini limits are not measured here:
+![Gemini TTS request planning chart showing deterministic request counts for common narration scenarios](/presenter-sdk-docs/images/gemini-free-tier-planning.svg)
+
+| Usage pattern | Requests needed | Deterministic result given your baseline |
+|---|---:|---|
+| 1 short narration | 1 | Possible if `RPD >= 1` and `RPM >= 1` |
+| 10-step walkthrough (1 request per step) | 10 | Possible in one day if `RPD >= 10`; fastest burst needs `RPM >= 10` or multiple minutes |
+| 20 demo clips | 20 | Possible in one day if `RPD >= 20` (plus retries) |
+| 30-voice audition (1 sample each) | 30 | Possible in one day if `RPD >= 30`; may need several minutes depending on RPM |
+| 5-voice audition (1 sample each) | 5 | Possible in one day if `RPD >= 5` |
+
+**Example only (assumption, not your account):** if a project baseline were `RPM=3`, `RPD=10`, then a 10-step walkthrough would need 10 requests: within daily limit, but not in one minute (would take at least 4 minutes at 3 RPM, ignoring other limits). Check your real baseline here: https://aistudio.google.com/rate-limit?timeRange=last-28-days
+
+Why this is still not "measured" here:
 - No `GEMINI_API_KEY` was available in this environment, so no Gemini TTS calls were run.
-- Free-tier limits are project/account specific (RPM/TPM/RPD) and can change.
-- The authoritative numbers for your account are shown in AI Studio: https://aistudio.google.com/rate-limit?timeRange=last-28-days
+- The chart shows request counts for scenarios; it does not claim a universal free-tier RPD/RPM.
 
 #### Measure your own Gemini limits safely
 
