@@ -24,6 +24,7 @@ export default defineConfig({
       ]},
       { label: 'API reference', items: [
         { label: 'OpenAPI contract', slug: 'api' },
+        { label: 'Run the relay (Codespaces / local)', slug: 'relay-codespaces' },
         { label: 'Errors, limits & retries', slug: 'reliability' },
       ]},
       { label: 'Playgrounds', items: [

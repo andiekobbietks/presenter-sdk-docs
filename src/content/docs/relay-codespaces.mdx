@@ -1,0 +1,46 @@
+---
+title: Run the relay (Codespaces / local)
+description: Run the Presenter relay on demand for testing, without a permanent hosted backend.
+---
+
+The Presenter relay is a backend service. It cannot run on GitHub Pages (static hosting). You can run it locally or in GitHub Codespaces on demand.
+
+## Run locally
+
+```bash
+npm install
+npm run relay
+```
+
+Default URL: `http://localhost:3001`
+
+## Run in GitHub Codespaces (on demand)
+
+Codespaces can run the relay for development and testing. It is not a permanent public production backend.
+
+1. Open the SDK source repository in a Codespace.
+2. Run:
+
+```bash
+npm install
+npm run relay
+```
+
+3. Forward port `3001` in the Codespaces Ports tab.
+4. Use the forwarded URL as your relay base URL.
+
+## When this is useful
+
+1. **Quick relay test without local setup**: useful when Node is not installed locally.
+2. **Endpoint smoke test**: check `/health`, `/openapi.json`, and TTS routes.
+3. **Client integration test**: point an app at the forwarded relay URL.
+4. **Gemini relay test (your own key)**: set `GEMINI_API_KEY` as a Codespaces secret or session env var (never commit it).
+5. **Bug reproduction**: reproduce relay behaviour in a clean environment.
+6. **Temporary demo**: share a forwarded port for a short review (temporary URL).
+
+## Limits
+
+- Codespaces is quota-limited by your GitHub plan (monthly hours/storage). Stop the Codespace when finished.
+- Forwarded URLs are temporary.
+- GitHub Pages cannot host this relay. GitHub Actions cannot host a persistent API.
+- For a stable public backend, deploy the relay to a server or Worker platform and set your own base URL.
