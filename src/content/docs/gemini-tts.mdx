@@ -298,14 +298,75 @@ Source: `https://aistudio.google.com/rate-limit?timeRange=last-28-days` (rate-li
 <Steps>
 1. Set `GEMINI_API_KEY` locally as a server-side environment variable only. Do not paste the key into chat, browser code, or a committed file.
 
-2. Run a small test script that makes counted requests and logs HTTP 200 and 429 responses.
+2. Run a small counted probe script (logs status, time, size; does not print the key).
 
-3. Record request timestamps, text size, model name, and response status for each call.
+   ```powershell
+   # Dry run (no API call)
+   node scripts/probe-gemini-rate-limits.mjs --dry-run
+
+   # Real probe (5 counted requests)
+   node scripts/probe-gemini-rate-limits.mjs --count 5 --model gemini-3.8-flash-tts --voice Kore --out artifacts/gemini-rate-limit-probe.json
+   ```
+
+3. Record request timestamps, text size, model name, and response status for each call (the script writes JSON output).
 
 4. Compare the observed 429 thresholds with the AI Studio rate-limit page for your project.
 
 5. Keep Edge fallback enabled during tests so narration still works when Gemini is rate limited or unavailable.
 </Steps>
+
+<details>
+<summary>Probe script (copyable)</summary>
+
+```js
+#!/usr/bin/env node
+// Counts requests and logs HTTP 200/429. Does NOT print API key.
+import fs from 'node:fs';
+
+function arg(name, fallback = undefined) {
+  const i = process.argv.indexOf(name);
+  if (i === -1) return fallback;
+  return process.argv[i + 1] ?? fallback;
+}
+
+const dryRun = process.argv.includes('--dry-run');
+const count = Number(arg('--count', '5'));
+const model = arg('--model', 'gemini-3.8-flash-tts');
+const voice = arg('--voice', 'Kore');
+const text = arg('--text', 'Hello. This is a short Presenter SDK rate limit probe.');
+const out = arg('--out', 'artifacts/gemini-rate-limit-probe.json');
+const apiKey = process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || process.env.GOOGLE_GENAI_API_KEY;
+
+if (dryRun) {
+  console.log(JSON.stringify({ dryRun: true, count, model, voice, textChars: text.length, out }, null, 2));
+  process.exit(0);
+}
+if (!apiKey) { console.error('Missing GEMINI_API_KEY in environment.'); process.exit(2); }
+
+const results = [];
+for (let i = 1; i <= count; i++) {
+  const started = Date.now();
+  const ts = new Date().toISOString();
+  const res = await fetch('https://generativelanguage.googleapis.com/v1beta/interactions', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+    body: JSON.stringify({
+      model,
+      input: [{ type: 'user_input', content: [{ type: 'text', text }] }],
+      response_format: { type: 'audio' },
+      generation_config: { speech_config: [{ voice }] }
+    })
+  });
+  const row = { i, ts, status: res.status, ok: res.ok, ms: Date.now() - started, textChars: text.length };
+  results.push(row);
+  console.log(JSON.stringify(row));
+  if (res.status === 429) break;
+}
+fs.mkdirSync('artifacts', { recursive: true });
+fs.writeFileSync(out, JSON.stringify({ model, voice, countRequested: count, results }, null, 2));
+```
+
+</details>
 
 <details>
 <summary>Narration explainer (Aria, US English, female)</summary>
