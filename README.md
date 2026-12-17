@@ -71,10 +71,9 @@ then deploys `dist/` to GitHub Pages.
 
 ## Publishing
 
-Pushes to `main` build and deploy automatically (`.github/workflows/pages.yml`,
-GitHub Actions as the Pages source). The project base path is
-`/presenter-sdk-docs`; keep `astro.config.mjs`, the playground script tag,
-and the Scalar spec URL in step with the repository name.
+The site deploys on `v*` tags or published GitHub Releases (`.github/workflows/pages.yml`, GitHub Actions as the Pages source). Manual deploy is also available via `workflow_dispatch`.
+
+The project base path is `/presenter-sdk-docs`; keep `astro.config.mjs`, the playground script tag, and the Scalar spec URL in step with the repository name.
 
 ## Contract
 
