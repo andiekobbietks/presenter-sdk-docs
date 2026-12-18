@@ -3,6 +3,8 @@ title: Voice catalogue
 description: Voice options for Edge Neural TTS and Gemini TTS in Presenter SDK.
 ---
 
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+
 Presenter SDK can use more than one voice catalogue. The right catalogue depends on the provider you choose.
 
 ## Edge Neural TTS voices (bundled catalogue)
@@ -44,6 +46,75 @@ Sample text used for the short samples:
 > "Welcome to this Presenter SDK audio quality test. This sample is a little longer so you can hear pacing, clarity, and pronunciation. Good narration should sound steady, natural, and easy to follow. When the voice is clear, listeners can focus on the message instead of the mechanics of playback. This test also helps confirm that the generated file is saved correctly and can be played back on your machine."
 
 The long Sonia sample used a different test sentence and was generated through the local relay (`POST /api/v1/tts/edge`) to confirm the end-to-end path.
+
+## Edge Neural TTS endpoint status (opt-in)
+
+<Aside type="caution" title="Unofficial endpoint: opt-in only">
+The Edge Neural TTS path uses an unofficial Microsoft Edge Read Aloud endpoint. It is useful for fast local demos, but it is not the same as Azure AI Speech and it is not documented here as commercially cleared by Microsoft terms. For licensed production use, use Azure AI Speech (paid tier) or another provider with clear terms.
+</Aside>
+
+**Default behaviour (current SDK):** Edge Neural TTS is **off by default**. You must enable it deliberately.
+
+<Steps>
+1. **Pick your path**
+   Choose `Edge (opt-in demo)` for local iteration, or `Azure AI Speech (licensed)` for production.
+2. **Enable Edge only when you mean to**
+   Set `enableEdgeEndpoint: true` in code, or set `PRESENTER_ENABLE_EDGE_TTS=true` in the environment.
+3. **Keep a fallback**
+   Use Gemini TTS or Web Speech as fallback so narration still works when Edge is unavailable.
+4. **Use licensed production TTS**
+   For public/commercial product use, switch the default path to Azure AI Speech paid tier and keep unofficial endpoints off.
+</Steps>
+
+<Tabs>
+  <TabItem label="TypeScript (opt-in)">
+```ts
+import { PresenterTTS } from '@aktcloud/producttspresentersdk';
+
+const tts = new PresenterTTS({
+  enableEdgeEndpoint: true, // opt-in only
+  geminiEndpoint: '/api/presenter/tts',
+});
+
+const result = await tts.synthesize(
+  'Hello from an opt-in Edge demo.',
+  'en-GB-SoniaNeural',
+  'demo-edge-opt-in'
+);
+
+if (result.audioUrl) new Audio(result.audioUrl).play();
+```
+  </TabItem>
+  <TabItem label="Environment variable">
+```bash
+# Local/demo only (opt-in)
+PRESENTER_ENABLE_EDGE_TTS=true
+```
+  </TabItem>
+  <TabItem label="CLI mock (example)">
+```text
+$ presenter-tts check --provider edge
+[warn] Edge Neural TTS: OFF (default)
+[warn] Reason: unofficial endpoint, opt-in only
+[hint] Enable for local demo: PRESENTER_ENABLE_EDGE_TTS=true
+[hint] Licensed production path: Azure AI Speech (paid tier)
+
+$ PRESENTER_ENABLE_EDGE_TTS=true presenter-tts speak "Hello" --voice en-GB-SoniaNeural
+[ok]  Edge endpoint enabled by env (opt-in)
+[ok]  Voice: en-GB-SoniaNeural
+[ok]  Output: ./out/hello-edge.mp3
+[warn] Not a Microsoft-commercial-clearance claim
+```
+  </TabItem>
+</Tabs>
+
+**Quick breakdown (what to remember):**
+
+| Setting | Default | Use it for | Do not use it for |
+|---|---|---|---|
+| `enableEdgeEndpoint` / `PRESENTER_ENABLE_EDGE_TTS` | Off | Local demo, internal smoke test, fast iteration | Public production default, “commercially cleared” claims |
+| Azure AI Speech (paid tier) | Not set here | Licensed production TTS path | Assuming free/unofficial endpoint rights |
+| Web Speech API | Fallback | Last-resort browser fallback | Consistent product audio pipeline |
 
 ## Gemini TTS prebuilt voices
 

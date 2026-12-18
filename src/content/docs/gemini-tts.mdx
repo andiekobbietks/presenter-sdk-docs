@@ -15,9 +15,13 @@ Gemini TTS is a text-in, audio-out path. It is not the same as Gemini Live or Ge
 
 The TypeScript `PresenterTTS` provider follows this fallback order:
 
-1. Edge Neural TTS first.
+1. Edge Neural TTS first (only when explicitly enabled with `enableEdgeEndpoint: true` or `PRESENTER_ENABLE_EDGE_TTS=true`; default is off).
 2. Gemini TTS when Gemini is available and quota allows it.
 3. Web Speech as the last resort.
+
+<Aside type="caution">
+Edge Neural TTS uses an unofficial endpoint. Keep it opt-in for local/internal demos. For licensed production use, prefer Azure AI Speech (paid tier).
+</Aside>
 
 This means Gemini is an optional provider. Edge remains the primary path.
 
