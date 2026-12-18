@@ -49,6 +49,20 @@ The long Sonia sample used a different test sentence and was generated through t
 
 ## Edge Neural TTS endpoint status (opt-in)
 
+<Aside type="note" title="Plain English (new to programming)">
+**What is this?** Presenter SDK can turn text into spoken audio.
+
+**What is an endpoint?** An endpoint is an internet address your app talks to to get something done (here: to make speech audio).
+
+**What is Edge Neural TTS here?** It is a fast demo voice option that uses an unofficial Microsoft Edge speech address. “Unofficial” means it is not the official paid Microsoft service with clear permission paperwork for products.
+
+**The safe rule:**
+- **Learning/testing on your own computer:** you can turn it on on purpose.
+- **Real app for other people / public / paid:** use Azure AI Speech (paid tier) because it is the official, licensed path.
+
+**Default:** off. You must choose to turn it on.
+</Aside>
+
 <Aside type="caution" title="Unofficial endpoint: opt-in only">
 The Edge Neural TTS path uses an unofficial Microsoft Edge Read Aloud endpoint. It is useful for fast local demos, but it is not the same as Azure AI Speech and it is not documented here as commercially cleared by Microsoft terms. For licensed production use, use Azure AI Speech (paid tier) or another provider with clear terms.
 </Aside>

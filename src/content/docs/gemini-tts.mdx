@@ -19,8 +19,8 @@ The TypeScript `PresenterTTS` provider follows this fallback order:
 2. Gemini TTS when Gemini is available and quota allows it.
 3. Web Speech as the last resort.
 
-<Aside type="caution">
-Edge Neural TTS uses an unofficial endpoint. Keep it opt-in for local/internal demos. For licensed production use, prefer Azure AI Speech (paid tier).
+<Aside type="caution" title="Simple rule">
+Edge Neural TTS is a demo voice path that talks to an unofficial Microsoft speech address. It is **off by default**. Turn it on only for local testing (`enableEdgeEndpoint: true` or `PRESENTER_ENABLE_EDGE_TTS=true`). For a real app used by other people, use Azure AI Speech (paid tier).
 </Aside>
 
 This means Gemini is an optional provider. Edge remains the primary path.
