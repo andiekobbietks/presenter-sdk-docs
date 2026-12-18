@@ -3,7 +3,13 @@ title: Provider behaviour
 description: Provider abstraction, fallback and operational caveats.
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 Presenter SDK defines one provider interface and uses it across TTS providers. The narration engine treats providers as interchangeable where the contract is met.
+
+<Aside type="note" title="Plain English">
+A “provider” is the service that makes the voice. Presenter SDK can try more than one provider. If one fails, it can try the next one (fallback).
+</Aside>
 
 A configured adapter is not proof of production readiness. A provider is usable only when its credentials, region, runtime compatibility, quotas, and error handling have been verified for your account.
 
@@ -11,10 +17,15 @@ A configured adapter is not proof of production readiness. A provider is usable 
 
 ### Edge Neural TTS
 
-- Default primary provider in the web path.
-- Uses the SDK's neural TTS implementation.
-- Good default for pre-rendered or on-demand narration when available.
+- Opt-in demo provider in the web path (`enableEdgeEndpoint: true` or `PRESENTER_ENABLE_EDGE_TTS=true`).
+- Uses the SDK's neural TTS implementation against an unofficial endpoint.
+- Good for fast local demos when available.
 - Treat endpoint availability as best effort; verify in your target environment.
+- Not the licensed production path. Use Azure AI Speech (paid tier) for licensed production use.
+
+<Aside type="caution" title="Unofficial endpoint (amber warning)">
+This Edge path uses an unofficial Microsoft speech endpoint. It is off by default. Use it only for local/demo testing. For a real product or public use, use Azure AI Speech (paid tier) or another provider with clear commercial terms.
+</Aside>
 
 ### Gemini TTS (optional)
 

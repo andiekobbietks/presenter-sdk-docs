@@ -3,7 +3,13 @@ title: Run the relay (Codespaces / local)
 description: Run the Presenter relay on demand for testing, without a permanent hosted backend.
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 The Presenter relay is a backend service. It cannot run on GitHub Pages (static hosting). You can run it locally or in GitHub Codespaces on demand.
+
+<Aside type="note" title="Plain English">
+A “relay” is a small server that sits in the middle. Your app talks to the relay, and the relay talks to the voice service. This keeps secret keys off the public website.
+</Aside>
 
 ## Run locally
 

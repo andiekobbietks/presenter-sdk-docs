@@ -3,8 +3,14 @@ title: Errors, limits and retries
 description: Reliability behaviour and integration requirements.
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 Presenter distinguishes three failure classes because each needs a different
 client response:
+
+<Aside type="note" title="Plain English">
+When something fails, there are 3 kinds of problems: (1) your request is wrong, (2) the service is busy for a moment, (3) you used up your allowed amount. Each one needs a different response.
+</Aside>
 
 | Class | Meaning | Client action |
 |---|---|---|

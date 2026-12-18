@@ -3,9 +3,15 @@ title: Security
 description: Security model and deployment checklist.
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 Presenter is designed to run inside a product you control, behind an identity
 provider you already trust. The public edition describes the intended model; it
 does not publish the current state of any specific deployment.
+
+<Aside type="note" title="Plain English">
+Security here means: keep secrets private, only allow trusted users/places to call your relay, and do not send private data to services you did not choose on purpose.
+</Aside>
 
 ## Deployment checklist
 

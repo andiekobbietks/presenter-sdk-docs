@@ -3,7 +3,13 @@ title: Speech preview
 description: Try speech voices available in your browser.
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 This playground uses the browser's built-in Web Speech API. It does not call the Presenter relay, does not call Gemini, and does not consume provider credits or upload audio.
+
+<Aside type="note" title="Plain English">
+This page is a simple test. Your browser reads the text out loud. No API key, no server, no upload. The voice quality depends on your browser and device.
+</Aside>
 
 <label for="preview-text">Text to speak</label>
 <textarea id="preview-text" rows="4">Welcome. Akwaaba. Jambo. ? k��b?'. Barka da zuwa.</textarea>

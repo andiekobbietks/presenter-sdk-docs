@@ -3,8 +3,14 @@ title: Architecture
 description: How the Presenter SDK is organised.
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 Presenter separates five concerns so that each can be replaced without
 rewriting the others:
+
+<Aside type="note" title="Plain English">
+The SDK is split into parts so one part can change without breaking everything. Think of it like Lego blocks: voice maker, rules, limits, and server connection are separate blocks.
+</Aside>
 
 | Layer | Responsibility |
 |---|---|

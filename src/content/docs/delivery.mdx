@@ -3,9 +3,15 @@ title: CI and release
 description: Continuous integration, documentation deployment and release gates.
 ---
 
+import { Aside } from '@astrojs/starlight/components';
+
 Continuous integration covers type checking, unit and browser tests with a
 coverage gate, dependency and static analysis, a software bill of materials and
 a production build.
+
+<Aside type="note" title="Plain English">
+CI means automatic checks that run when code changes. They help catch mistakes before release. A release should only go out after these checks pass.
+</Aside>
 
 The documentation site builds independently:
 
