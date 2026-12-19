@@ -1,60 +1,41 @@
 ---
-title: Presenter SDK
-description: Voice, narration and guided experiences for product interfaces.
+title: Strata Studios Workbench
+description: A creative production workbench for shaping artwork, building editable vector layers, exploring identity systems and preparing presentation-ready outputs.
 template: splash
 hero:
-  tagline: Make interfaces speak, guide and respond.
-  actions:
-    - text: Get started
-      link: /quickstart/
-      icon: right-arrow
-    - text: Explore the API
-      link: /api/
-      variant: minimal
-      icon: external
+ tagline: From first mark to finished production pack.
+ actions:
+  - text: Explore the workbench
+    link: /overview/
+    icon: right-arrow
+  - text: Start with a workflow
+    link: /vector-workflow/
+    variant: minimal
+    icon: external
 ---
+import { Aside, Card, CardGrid } from '@astrojs/starlight/components';
 
-import { Aside } from '@astrojs/starlight/components';
+Strata Studios Workbench brings creative production tasks into one considered workspace: inspect artwork, work with editable layers, explore brand systems, preview applications and prepare files for handoff.
 
-Presenter is a TypeScript-first, framework-agnostic toolkit for speech synthesis, narrated interfaces, guided tours, voice catalogues and operational telemetry.
-
-<Aside type="note" title="Plain English">
-Presenter SDK helps your app **talk**. You give it text, it gives back speech. It can also show captions, guide users step by step, and switch to backup voice options if one option fails.
+<Aside type="note" title="A practical guide">
+This site explains the Workbench in plain language. It is not a live copy of the application, and the examples here do not expose private project files or user work.
 </Aside>
 
-> **Status note:** This edition documents the public surface of the SDK. A documented capability is not automatically a guarantee that every provider, voice or deployment is currently available. See [provider behaviour](/providers/) and [African language coverage](/african-languages/).
+## A connected creative workflow
+<CardGrid stagger>
+ <Card title="Prepare artwork" icon="image">Bring visual material into a workspace and inspect it before editing.</Card>
+ <Card title="Work with layers" icon="layers">Organise editable vector elements, adjust visibility and refine the composition.</Card>
+ <Card title="Build a brand kit" icon="palette">Review marks, colour roles, variants and production considerations.</Card>
+ <Card title="Present and hand off" icon="package">Preview applications and export suitable files for the next stage.</Card>
+</CardGrid>
 
-## Why it exists
+## Find your way around
+- [What the Workbench is](/overview/)
+- [Workspace tour](/workspace/)
+- [Artwork to editable vectors](/vector-workflow/)
+- [Brand kit and Strata identity](/brand-identity/)
+- [Mockups and presentation](/mockups/)
+- [Exports and handoff](/exports/)
 
-Presenter SDK was built for product teams that need to explain a product clearly, not just show it.
-
-Common problems it addresses:
-
-- **Product explanations are inconsistent.** The same product is demoed differently by different people, pages, or recordings.
-- **Static docs miss flow.** Screenshots and text do not show sequence, decision points, or what matters on each screen.
-- **Narration is hard to reuse.** Voice, captions, playback controls, and scripts are often rebuilt for each demo or launch.
-- **Voice experiences are fragile.** A single provider failure can break the whole experience if there is no fallback.
-- **Accessibility and language support arrive late.** Spoken guidance, captions, and local-language options are often added after the interface is already built.
-
-Presenter SDK combines a TTS engine, narration model, and UI toolkit so teams can package product walkthroughs, guided tours, and narrated interfaces as reusable product infrastructure.
-
-## UI toolkit
-
-The SDK includes React UI components for narrated product experiences:
-
-- `ProductPresenter` for product walkthroughs and route-based narration.
-- `NarrationDock` for play, pause, stop, and speed controls.
-- `NarrationCaption` for live captions.
-- `NarrationPlayer` and `WalkthroughController` for playback and guided step flow.
-- `PersonaSelector`, `PresenterChatPanel`, and `PresenterStudioModal` for persona and presenter workflows.
-
-These components are designed to work with the same TTS and narration engine, so teams do not need to rebuild playback UI for each product surface.
-
-## Explore
-
-- **Build with Presenter:** install, configure and call the SDK.
-- **Voice and language:** inspect the bundled catalogue and distinguish listed voices from tested voice quality.
-- **API contract:** review the OpenAPI 3.0.3 specification.
-- **Playgrounds:** try browser-native speech preview and guided-tour concepts without sending audio to an unverified hosted relay.
-- **Case study:** see how [AFJ Cardiff, Movement as Memory](/case-study-afj-cardiff/) narrates its interactions on a static page.
-- **Walkthrough recording:** watch all nine onboarding screens of the [AKCloud Design Editor](/akcloud-walkthrough/) explained one by one, recorded with narration.
+## The Strata identity
+The Workbench uses a four-part Strata Studios identity system: a primary emblem and lockup, an architectural seal, a compact folded-ribbon monogram, and a horizontal wordmark. The [identity guide](/brand-identity/) explains the design logic and colour system.
